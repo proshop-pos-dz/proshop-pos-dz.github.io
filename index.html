@@ -42,6 +42,7 @@
     }
 
     .hidden { display: none !important; }
+    .num-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 
     /* شريط العروض العلوي */
     .offer-bar {
@@ -704,7 +705,7 @@
     </div>
   </section>
 
-  <!-- الباقات والأسعار الديناميكية (تسحب من Firebase) -->
+  <!-- الباقات والأسعار الديناميكية -->
   <section id="pricing">
     <div class="container">
       <div class="section-head">
@@ -796,7 +797,6 @@
     const PAGE_ID = "proshop-pos";
     const API_URL = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/landing_pages/${PAGE_ID}`;
 
-    // إعدادات احتياطية في حال تعذّر الاتصال بـ Firebase
     const FALLBACK_CONFIG = {
       whatsapp: "213550875580",
       facebook: "",
@@ -945,13 +945,14 @@
               <h3 class="plan-title">${plan.name || ""}</h3>
               <p class="plan-sub">${plan.subtitle || ""}</p>
               <div class="price-box">
-                ${hasDiscount ? `
+                ${hasPrice ? `
+                  ${hasDiscount ? `
                     <div class="old-price-row">
-                      <span class="old-price"><span dir="ltr">${formatDZD(oldNum)}</span> دج</span>
-                      <span class="discount-badge">تخفيض <span dir="ltr">-${discountPct}%</span></span>
+                      <span class="old-price"><span class="num-ltr">${formatDZD(oldNum)}</span> دج</span>
+                      <span class="discount-badge">تخفيض <span class="num-ltr">-${discountPct}%</span></span>
                     </div>
                   ` : ""}
-                  <div class="current-price"><span dir="ltr">${formatDZD(currentNum)}</span> <small>دج</small></div>
+                  <div class="current-price"><span class="num-ltr">${formatDZD(currentNum)}</span> <small>دج</small></div>
                   <div class="price-period">${p.label || ""}</div>
                 ` : `
                   <div class="inquire-price">💬 السعر عند الطلب (عرض خاص للتجار)</div>
