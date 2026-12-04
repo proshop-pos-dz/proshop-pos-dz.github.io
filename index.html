@@ -3,929 +3,497 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ProShop POS | نظام تسيير المحلات ونقاط البيع الاحترافي في الجزائر</title>
-  <meta name="description" content="نظام ProShop POS لتسيير المحلات والمخزون ونقاط البيع على الحاسوب والهاتف بدون إنترنت. جرب البرنامج مجاناً لمدة أسبوع كامل." />
+  <title>ProShop POS | بوابة التحميل والتواصل الرسمية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #060a13;
-      --bg-soft: #0d1424;
-      --card: #11192c;
-      --card-hover: #17223b;
-      --border: #1e2d4a;
+      --bg: #070b14;
+      --card: #111827;
+      --card-hover: #1a2438;
+      --border: #1f2d45;
       --text: #f8fafc;
       --muted: #94a3b8;
       --emerald: #10b981;
-      --emerald-dark: #059669;
       --amber: #f59e0b;
-      --danger: #ef4444;
+      --gold: #D4AF37;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top center, #0f1d36 0%, var(--bg) 60%);
       color: var(--text);
-      line-height: 1.7;
-      overflow-x: hidden;
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+      display: flex;
+      justify-content: center;
     }
 
     .container {
       width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
     }
 
-    /* شريط العروض العلوي (قابل للتعديل والتعطيل من الإعدادات) */
-    .offer-bar {
-      background: linear-gradient(90deg, #059669, #10b981, #059669);
-      color: #022c22;
+    .header {
       text-align: center;
-      padding: 9px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-box {
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #10b981, #047857);
+      border: 2px solid rgba(212, 175, 55, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.25);
+    }
+
+    .header h1 { font-size: 1.7rem; font-weight: 900; letter-spacing: -0.3px; }
+    .header p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; max-width: 410px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #fcd34d;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .section-title {
       font-size: 0.85rem;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .offer-bar.hidden { display: none; }
-    .offer-pill {
-      background: #022c22;
-      color: #34d399;
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-    }
-
-    /* الشريط العلوي */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(6, 10, 19, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-      gap: 16px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 900;
-      font-size: 1.2rem;
-    }
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
-      border: 1.5px solid rgba(245, 158, 11, 0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      list-style: none;
-    }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 700;
-      transition: color 0.15s;
-    }
-    .nav-links a:hover { color: var(--text); }
-
-    /* الأزرار العامة */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 13px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 800;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.15s ease, filter 0.15s ease, background 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
-      color: #022c22;
-      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.28);
-    }
-    .btn-amber {
-      background: linear-gradient(135deg, #fbbf24, #d97706);
-      color: #1c1917;
-      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.25);
-    }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover { border-color: var(--emerald); background: rgba(16, 185, 129, 0.08); }
-    .btn-sm { padding: 8px 16px; font-size: 0.84rem; border-radius: 10px; }
-
-    /* قسم الواجهة الأولى Hero */
-    .hero {
-      padding: 64px 0 56px;
-      background: radial-gradient(circle at top center, rgba(16, 185, 129, 0.14) 0%, transparent 60%);
-      text-align: center;
-    }
-    .trial-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fcd34d;
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      margin-bottom: 18px;
-    }
-    .hero h1 {
-      font-size: clamp(1.9rem, 4.5vw, 3.1rem);
-      font-weight: 900;
-      line-height: 1.3;
-      max-width: 820px;
-      margin: 0 auto 16px;
-    }
-    .hero h1 span {
-      background: linear-gradient(90deg, #34d399, #fbbf24);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero p {
-      color: var(--muted);
-      font-size: clamp(0.95rem, 2vw, 1.12rem);
-      max-width: 660px;
-      margin: 0 auto 28px;
-    }
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 34px;
-    }
-    .trust-strip {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
       color: #cbd5e1;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-    .trust-strip span { display: inline-flex; align-items: center; gap: 6px; }
-
-    /* عناوين الأقسام */
-    section { padding: 64px 0; }
-    .section-head {
-      text-align: center;
-      max-width: 650px;
-      margin: 0 auto 40px;
-    }
-    .section-tag {
-      display: inline-block;
-      color: var(--emerald);
-      font-size: 0.82rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .section-head h2 {
-      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
-      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       margin-bottom: 10px;
+      padding-right: 4px;
     }
-    .section-head p { color: var(--muted); font-size: 0.94rem; }
 
-    /* المميزات */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 16px;
+      border-radius: 4px;
+      background: var(--gold);
     }
-    .feature-card {
+
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+
+    /* بطاقات الباقات الديناميكية */
+    .pkg-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 22px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .feature-card:hover { border-color: rgba(16, 185, 129, 0.5); transform: translateY(-3px); }
-    .feature-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      background: rgba(16, 185, 129, 0.14);
-      color: #34d399;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-      margin-bottom: 14px;
-    }
-    .feature-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
-    .feature-card p { font-size: 0.86rem; color: var(--muted); }
-
-    /* عرض شاشات البرنامج */
-    .screens-section { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .screens-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
-    }
-    .screen-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .screen-media {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-    }
-    .screen-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .screen-placeholder {
-      text-align: center;
-      padding: 20px;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-    .screen-placeholder strong { display: block; color: #34d399; font-size: 1rem; margin-bottom: 4px; }
-    .screen-body { padding: 18px 20px; }
-    .screen-body h3 { font-size: 1.04rem; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-    .screen-body p { font-size: 0.85rem; color: var(--muted); }
-
-    /* قسم الباقات والأسعار */
-    .duration-switcher {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 32px;
-    }
-    .switcher-box {
-      display: inline-flex;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 6px;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .switch-btn {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      padding: 10px 20px;
-      border-radius: 11px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
-    }
-    .switch-btn.active {
-      background: var(--emerald);
-      color: #022c22;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
-    }
-    .save-tag {
-      font-size: 0.68rem;
-      background: rgba(245, 158, 11, 0.2);
-      color: #fbbf24;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-    .switch-btn.active .save-tag { background: #022c22; color: #34d399; }
-
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 24px;
-      max-width: 860px;
-      margin: 0 auto;
-    }
-    .plan-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 24px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .plan-card.popular {
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, var(--card) 45%);
-      border: 2px solid var(--emerald);
-      box-shadow: 0 20px 45px rgba(16, 185, 129, 0.14);
-    }
-    .plan-badge {
-      position: absolute;
-      top: -13px;
-      left: 24px;
-      background: linear-gradient(90deg, var(--emerald), #34d399);
-      color: #022c22;
-      font-size: 0.74rem;
-      font-weight: 900;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-    .plan-title { font-size: 1.25rem; font-weight: 900; margin-bottom: 4px; }
-    .plan-sub { font-size: 0.85rem; color: var(--muted); }
-    .price-box {
-      margin: 18px 0 8px;
       padding: 16px;
-      background: rgba(6, 10, 19, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-    }
-    .old-price-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 4px;
-    }
-    .old-price {
-      font-size: 0.95rem;
-      color: #94a3b8;
-      text-decoration: line-through;
-      font-weight: 700;
-    }
-    .discount-badge {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .current-price {
-      font-size: 2.15rem;
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.2;
-    }
-    .current-price small { font-size: 1rem; color: var(--emerald); font-weight: 800; }
-    .price-period { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
-    .addon-note {
-      margin-top: 10px;
-      padding: 8px 12px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px dashed rgba(245, 158, 11, 0.45);
-      border-radius: 10px;
-      color: #fcd34d;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-    .plan-features {
-      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 12px;
+      position: relative;
     }
-    .plan-features li {
-      font-size: 0.87rem;
-      color: #e2e8f0;
+
+    .pkg-card.featured {
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.14), rgba(17, 24, 39, 0.95));
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+    }
+
+    .pkg-head {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
     }
-    .check { color: var(--emerald); font-weight: 900; }
-    .payment-note {
-      text-align: center;
-      margin-top: 26px;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-    .payment-note strong { color: #e2e8f0; }
 
-    /* بانر التجربة المجانية */
-    .trial-cta {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(245, 158, 11, 0.12));
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: 26px;
-      padding: 36px 26px;
-      text-align: center;
+    .pkg-name { font-size: 1rem; font-weight: 900; color: #fff; }
+    .pkg-badge {
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(212, 175, 55, 0.45);
     }
-    .trial-cta h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; margin-bottom: 10px; }
-    .trial-cta p { color: #cbd5e1; max-width: 600px; margin: 0 auto 22px; font-size: 0.94rem; }
 
-    /* الأسئلة الشائعة */
-    .faq-list {
-      max-width: 780px;
-      margin: 0 auto;
+    .pkg-price-row {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    details.faq-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 20px;
-    }
-    details.faq-item summary {
-      cursor: pointer;
-      font-weight: 800;
-      font-size: 0.95rem;
+
+    .pkg-price { font-size: 1.45rem; font-weight: 900; color: #34d399; }
+    .pkg-card.featured .pkg-price { color: #fcd34d; }
+    .pkg-old { font-size: 0.85rem; color: #64748b; text-decoration: line-through; }
+    .pkg-period { font-size: 0.76rem; color: var(--muted); }
+    .pkg-inquire { font-size: 0.9rem; font-weight: 800; color: #fcd34d; }
+
+    .pkg-features {
       list-style: none;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
     }
-    details.faq-item summary::after { content: '+'; font-size: 1.3rem; color: var(--emerald); }
-    details.faq-item[open] summary::after { content: '−'; }
-    details.faq-item p { margin-top: 12px; color: var(--muted); font-size: 0.88rem; }
 
-    /* الفوتر */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0;
-      background: #04070e;
-      text-align: center;
+    .pkg-features li::before {
+      content: '✓';
+      color: var(--emerald);
+      font-weight: 900;
+      margin-left: 7px;
     }
-    .footer-socials {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 16px 0 20px;
-    }
-    .social-pill {
+
+    .pkg-cta {
       text-decoration: none;
-      color: #fff;
-      padding: 9px 18px;
+      text-align: center;
+      padding: 11px 14px;
       border-radius: 12px;
       font-size: 0.85rem;
       font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34d399;
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
-    .bg-wa { background: #16a34a; }
-    .bg-fb { background: #1877f2; }
-    .bg-ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
-    .copyright { color: #64748b; font-size: 0.8rem; }
 
-    /* زر واتساب عائم */
-    .floating-wa {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      z-index: 60;
-      background: linear-gradient(135deg, #25d366, #128c7e);
-      color: #fff;
+    .pkg-card.featured .pkg-cta {
+      background: linear-gradient(135deg, #D4AF37, #b8911f);
+      border: none;
+      color: #09090b;
+    }
+
+    .pkg-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    /* بطاقات التحميل */
+    .link-btn {
       text-decoration: none;
-      padding: 12px 18px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.88rem;
-      display: inline-flex;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      display: flex;
       align-items: center;
-      gap: 8px;
-      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .hero { padding: 44px 0 40px; }
-      section { padding: 48px 0; }
+    .link-btn:hover { background: var(--card-hover); border-color: rgba(16, 185, 129, 0.55); transform: translateY(-2px); }
+    .link-btn.featured {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.08));
+      border: 1.5px solid rgba(16, 185, 129, 0.65);
     }
+    .link-btn.pwa {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.07));
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+    }
+
+    .btn-right { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .icon-wrap {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .featured .icon-wrap { background: rgba(16, 185, 129, 0.22); color: #34d399; }
+    .pwa .icon-wrap { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
+
+    .btn-text { display: flex; flex-direction: column; min-width: 0; }
+    .btn-title { font-size: 0.92rem; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .btn-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .pill { font-size: 0.65rem; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: var(--emerald); color: #052e16; }
+    .dl-tag { font-size: 0.72rem; font-weight: 800; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.07); color: #e2e8f0; flex-shrink: 0; }
+    .featured .dl-tag { background: var(--emerald); color: #052e16; }
+    .pwa .dl-tag { background: var(--amber); color: #1c1917; }
+
+    .social-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .social-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .social-btn {
+      text-decoration: none; color: #fff; border-radius: 15px; padding: 13px 16px;
+      font-size: 0.9rem; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .social-btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
+    .btn-whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); }
+    .btn-facebook { background: linear-gradient(135deg, #1877f2, #0d5bd9); }
+    .btn-instagram { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+    .hidden { display: none !important; }
+
+    .note-box {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .footer { text-align: center; font-size: 0.74rem; color: #64748b; margin-top: 6px; }
   </style>
 </head>
 <body>
+  <main class="container">
+    <header class="header">
+      <div class="logo-box" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l2-5h14l2 5" />
+          <path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9" />
+          <path d="M9 21v-6h6v6" />
+          <path d="M3 9h18" />
+        </svg>
+      </div>
+      <span id="page-badge" class="badge">✨ آخر إصدار رسمي — محدث تلقائياً</span>
+      <h1 id="page-title">ProShop POS</h1>
+      <p id="page-subtitle">نظام تسيير المحلات والمخزون ونقاط البيع الاحترافي — اختر النسخة المناسبة لجهازك للتحميل المباشر أو تواصل معنا للتفعيل والدعم.</p>
+    </header>
 
-  <!-- شريط العروض (يُتحكم به تلقائياً من الإعدادات في الأسفل) -->
-  <div id="offerBar" class="offer-bar">
-    <span id="offerBadge" class="offer-pill">عرض الإطلاق</span>
-    <span id="offerText">تجربة مجانية لمدة أسبوع كامل للجميع + تخفيضات خاصة لفترة محدودة!</span>
-  </div>
+    <!-- قسم الباقات الديناميكي (يُجلب من لوحة التحكم) -->
+    <section id="pricing-section" class="hidden">
+      <div class="section-title">الباقات والتفعيل</div>
+      <div id="pricing-list" class="stack"></div>
+    </section>
 
-  <!-- الشريط العلوي -->
-  <nav>
-    <div class="container nav-inner">
-      <a href="#" class="brand">
-        <span class="brand-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><path d="M3 9l2-5h14l2 5"/><path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9"/><path d="M9 21v-6h6v6"/></svg>
-        </span>
-        <span>ProShop POS</span>
+    <!-- نسخ الكمبيوتر -->
+    <section>
+      <div class="section-title">تحميل نسخ الحاسوب (Windows)</div>
+      <div class="stack">
+        <a class="link-btn featured" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ProShop-POS-Win10-11-64bit.exe">
+          <div class="btn-right">
+            <div class="icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.25L21 3V11.5H11.5V4.25ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21L11.5 19.75V12.5Z"/></svg>
+            </div>
+            <div class="btn-text">
+              <span class="btn-title">ويندوز 10 و 11 (64-bit) <span class="pill">الأكثر طلباً</span></span>
+              <span class="btn-sub">ملف تثبيت كامل لأغلب الأجهزة الحديثة</span>
+            </div>
+          </div>
+          <span class="dl-tag">تحميل ↓</span>
+        </a>
+
+        <a class="link-btn" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ProShop-POS-Win10-11-32bit.exe">
+          <div class="btn-right">
+            <div class="icon-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.25L21 3V11.5H11.5V4.25ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21L11.5 19.75V12.5Z"/></svg>
+            </div>
+            <div class="btn-text">
+              <span class="btn-title">ويندوز 10 و 11 (32-bit)</span>
+              <span class="btn-sub">للأجهزة التي تعمل بنظام 32 بت فقط</span>
+            </div>
+          </div>
+          <span class="dl-tag">تحميل ↓</span>
+        </a>
+
+        <a class="link-btn" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ProShop-POS-Win7-8-64bit.exe">
+          <div class="btn-right">
+            <div class="icon-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <div class="btn-text">
+              <span class="btn-title">ويندوز 7 و 8 (64-bit)</span>
+              <span class="btn-sub">نسخة متوافقة مع أجهزة ويندوز 7 و 8.1</span>
+            </div>
+          </div>
+          <span class="dl-tag">تحميل ↓</span>
+        </a>
+
+        <a class="link-btn" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ProShop-POS-Win7-8-32bit.exe">
+          <div class="btn-right">
+            <div class="icon-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <div class="btn-text">
+              <span class="btn-title">ويندوز 7 و 8 (32-bit)</span>
+              <span class="btn-sub">للأجهزة القديمة الخفيفة بنظام 32 بت</span>
+            </div>
+          </div>
+          <span class="dl-tag">تحميل ↓</span>
+        </a>
+
+        <a class="link-btn" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ProShop-POS-Portable-64bit.exe">
+          <div class="btn-right">
+            <div class="icon-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M3 15h6M6 12v6"/></svg>
+            </div>
+            <div class="btn-text">
+              <span class="btn-title">النسخة المحمولة (Portable 64-bit)</span>
+              <span class="btn-sub">تعمل مباشرة بدون تثبيت (على فلاشة أو سطح المكتب)</span>
+            </div>
+          </div>
+          <span class="dl-tag">تحميل ↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- نسخة الهاتف -->
+    <section>
+      <div class="section-title">تطبيق الهاتف والمراقبة عن بُعد (PWA)</div>
+      <a id="pwa-link" class="link-btn pwa" href="https://pro-shop-pos.vercel.app" target="_blank" rel="noopener noreferrer">
+        <div class="btn-right">
+          <div class="icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          </div>
+          <div class="btn-text">
+            <span class="btn-title">فتح تطبيق الهاتف (أندرويد وآيفون)</span>
+            <span class="btn-sub">مراقبة المبيعات، الجرد الفوري بالكاميرا، والعمل أوفلاين</span>
+          </div>
+        </div>
+        <span class="dl-tag">فتح ←</span>
       </a>
-      <ul class="nav-links">
-        <li><a href="#features">المميزات</a></li>
-        <li><a href="#screens">شاشات البرنامج</a></li>
-        <li><a href="#pricing">الباقات والأسعار</a></li>
-        <li><a href="#faq">أسئلة شائعة</a></li>
-      </ul>
-      <a href="#pricing" class="btn btn-primary btn-sm">اطلب نسختك الآن</a>
-    </div>
-  </nav>
+    </section>
 
-  <!-- الواجهة الأولى Hero -->
-  <header class="hero">
-    <div class="container">
-      <div class="trial-badge" id="trialBadgeText">🎁 تجربة مجانية لمدة أسبوع كامل لجميع الباقات</div>
-      <h1>سيّر محلك، مخزونك، وأرباحك بذكاء مع <span>ProShop POS</span></h1>
-      <p>نظام نقاط بيع وتسيير محلات متكامل يعمل على <strong>الحاسوب والهاتف</strong>، حتى بدون إنترنت. مصمم خصيصاً لسرعة البيع بالباركود، ضبط الديون، ومراقبة أرباحك الصافية لحظة بلحظة.</p>
-      <div class="hero-actions">
-        <a id="heroDownloadBtn" href="#" class="btn btn-primary">⬇️ تحميل التجربة المجانية (أسبوع كامل)</a>
-        <a href="#pricing" class="btn btn-outline">💳 مشاهدة الباقات والأسعار</a>
-      </div>
-      <div class="trust-strip">
-        <span>✅ يعمل أوفلاين بدون إنترنت</span>
-        <span>✅ يدعم ويندوز 7 / 8 / 10 / 11</span>
-        <span>✅ تطبيق هاتف أندرويد وآيفون</span>
-        <span>✅ تثبيت ومرافقة عن بُعد</span>
-      </div>
-    </div>
-  </header>
-
-  <!-- أهم المميزات -->
-  <section id="features">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-tag">لماذا يختاره أصحاب المحلات؟</span>
-        <h2>كل ما يحتاجه محلك في برنامج واحد سريع</h2>
-        <p>ودّع الدفاتر الورقية والأخطاء الحسابية؛ نظام خفيف يعمل بسلاسة حتى على الأجهزة المتوسطة والقديمة.</p>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">⚡</div>
-          <h3>بيع سريع بالباركود</h3>
-          <p>إصدار تذاكر البيع في ثانيتين مع دعم كامل لقارئ الباركود وطابعات التذاكر الحرارية (80mm و 58mm) والفواتير.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📱</div>
-          <h3>مراقبة وجرد من الهاتف</h3>
-          <p>تابع مبيعات محلك وأرباحك من هاتفك أينما كنت، واستعمل كاميرا الهاتف لجرد السلع وتحديث الأسعار فوراً.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📶</div>
-          <h3>يعمل بدون إنترنت 100%</h3>
-          <p>انقطاع الإنترنت لا يوقف البيع أبداً؛ يعمل البرنامج بكامل قوته أوفلاين ويزامن البيانات تلقائياً عند عودة الاتصال.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📊</div>
-          <h3>تقارير أرباح صافية دقيقة</h3>
-          <p>اعرف ربحك الحقيقي اليومي والشهري، أكثر السلع مبيعاً، المصاريف، وتنبيهات السلع التي قاربت على النفاد.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🛡️</div>
-          <h3>نسخ احتياطي وحماية تلقائية</h3>
-          <p>حفظ تلقائي لقاعدة بياناتك عند كل إغلاق مع تنبيهات فورية على تيليغرام لحماية محلك من أي تلاعب.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">👥</div>
-          <h3>تسيير الديون والموردين والعمال</h3>
-          <p>متابعة دقيقة لديون الزبائن ومستحقات الموردين، مع صلاحيات محددة لكل عامل ووردية (Shifts).</p>
+    <!-- التواصل -->
+    <section>
+      <div class="section-title">التواصل، التفعيل وصفحات البرنامج</div>
+      <div class="social-grid">
+        <a id="wa-link" class="social-btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+          <span>تواصل معنا عبر واتساب (للتفعيل والدعم)</span>
+        </a>
+        <div id="social-row" class="social-row hidden">
+          <a id="fb-link" class="social-btn btn-facebook hidden" href="#" target="_blank" rel="noopener noreferrer">فيسبوك</a>
+          <a id="ig-link" class="social-btn btn-instagram hidden" href="#" target="_blank" rel="noopener noreferrer">إنستغرام</a>
         </div>
       </div>
+    </section>
+
+    <div class="note-box">
+      💡 <strong>ملاحظة:</strong> التحديث فوق نسخة قديمة يحفظ جميع بياناتك ومبيعاتك تلقائياً.<br />
+      في حال ظهر تحذير Windows SmartScreen اضغط <strong>More info</strong> ثم <strong>Run anyway</strong>.
     </div>
-  </section>
 
-  <!-- أهم شاشات البرنامج -->
-  <section id="screens" class="screens-section">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-tag">نظرة من داخل النظام</span>
-        <h2>أهم شاشات برنامج ProShop POS</h2>
-        <p>واجهة عربية حديثة ومريحة للعين (مع الوضع الليلي والنهاري)، سهلة التعلم في أقل من 10 دقائق.</p>
-      </div>
-      <div class="screens-grid">
-        <article class="screen-card">
-          <div class="screen-media">
-            <img src="images/pos.jpg" alt="شاشة نقطة البيع" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="screen-placeholder" style="display:none;"><strong>🛒 شاشة نقطة البيع (POS)</strong>ارفع الصورة باسم images/pos.jpg لتظهر هنا تلقائياً</div>
-          </div>
-          <div class="screen-body">
-            <h3>🛒 واجهة نقطة البيع السريعة (POS)</h3>
-            <p>تمرير المنتجات بالباركود أو البحث السريع، تطبيق التخفيضات، حساب الصرف، وطباعة التذكرة بضغطة زر واحدة.</p>
-          </div>
-        </article>
+    <footer class="footer">© 2026 ProShop POS — جميع الحقوق محفوظة</footer>
+  </main>
 
-        <article class="screen-card">
-          <div class="screen-media">
-            <img src="images/products.jpg" alt="شاشة إدارة المنتجات والمخزون" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="screen-placeholder" style="display:none;"><strong>📦 إدارة المنتجات والمخزون</strong>ارفع الصورة باسم images/products.jpg لتظهر هنا تلقائياً</div>
-          </div>
-          <div class="screen-body">
-            <h3>📦 إدارة المخزون والجرد السريع</h3>
-            <p>إضافة السلع بأسعار الشراء والجملة والتجزئة، طباعة ملصقات الباركود، وتنبيه تلقائي عند نقص الكمية.</p>
-          </div>
-        </article>
-
-        <article class="screen-card">
-          <div class="screen-media">
-            <img src="images/reports.jpg" alt="شاشة التقارير والأرباح" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="screen-placeholder" style="display:none;"><strong>📈 التقارير والأرباح الصافية</strong>ارفع الصورة باسم images/reports.jpg لتظهر هنا تلقائياً</div>
-          </div>
-          <div class="screen-body">
-            <h3>📈 لوحة التقارير والأرباح الصافية</h3>
-            <p>ملخص شامل للمداخيل، المصاريف، الفائدة الصافية، وأرشيف المبيعات مع إمكانية التصفية حسب التاريخ أو العامل.</p>
-          </div>
-        </article>
-
-        <article class="screen-card">
-          <div class="screen-media">
-            <img src="images/mobile.jpg" alt="تطبيق الهاتف PWA" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="screen-placeholder" style="display:none;"><strong>📱 تطبيق الهاتف والمراقبة</strong>ارفع الصورة باسم images/mobile.jpg لتظهر هنا تلقائياً</div>
-          </div>
-          <div class="screen-body">
-            <h3>📱 تطبيق الهاتف (أندرويد وآيفون)</h3>
-            <p>راقب الصندوق والمبيعات عن بُعد من هاتفك، وقم بجرد السلع بكاميرا الهاتف مع مزامنة فورية مع الحاسوب.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- الباقات والأسعار الديناميكية -->
-  <section id="pricing">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-tag">أسعار واضحة ومناسبة لكل محل</span>
-        <h2>اختر الباقة المناسبة لنشاطك</h2>
-        <p id="pricingSubtitle">جميع الباقات تشمل أسبوعاً مجانياً للتجربة الكاملة قبل الدفع، مع دعم فني وتحديثات.</p>
-      </div>
-
-      <!-- أزرار اختيار المدة -->
-      <div class="duration-switcher">
-        <div class="switcher-box" role="tablist">
-          <button class="switch-btn" data-duration="3months">3 أشهر</button>
-          <button class="switch-btn active" data-duration="year">سنة كاملة <span class="save-tag">الأكثر اختياراً</span></button>
-          <button class="switch-btn" data-duration="lifetime">مدى الحياة <span class="save-tag">توفير أكبر</span></button>
-        </div>
-      </div>
-
-      <!-- بطاقات الباقات (تُبنى تلقائياً من SITE_CONFIG) -->
-      <div id="pricingGrid" class="pricing-grid"></div>
-
-      <p class="payment-note">
-        💳 طرق الدفع المتاحة: <strong>BaridiMob / CCP</strong> أو <strong>الدفع المباشر</strong> — التفعيل فوري خلال دقائق مع مرافقة في التثبيت.
-      </p>
-    </div>
-  </section>
-
-  <!-- بانر التجربة المجانية -->
-  <section>
-    <div class="container">
-      <div class="trial-cta">
-        <h2>لست متأكداً بعد؟ جرّب البرنامج مجاناً لمدة أسبوع كامل!</h2>
-        <p>حمّل النسخة المناسبة لجهازك (ويندوز 7/8/10/11 أو الهاتف) وجرّب جميع الخصائص داخل محلك بدون أي التزام مالي قبل الشراء.</p>
-        <div class="hero-actions" style="margin-bottom:0;">
-          <a id="ctaDownloadBtn" href="#" class="btn btn-amber">⬇️ الذهاب لبوابة التحميل المباشر</a>
-          <a id="ctaWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">💬 تحدث معنا عبر واتساب</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- الأسئلة الشائعة -->
-  <section id="faq">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-tag">إجابات سريعة</span>
-        <h2>الأسئلة الشائعة</h2>
-      </div>
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>هل يعمل البرنامج إذا انقطعت الإنترنت في المحل؟</summary>
-          <p>نعم، يعمل ProShop POS بنسبة 100% بدون إنترنت على الحاسوب والهاتف، وعند عودة الإنترنت تتم المزامنة السحابية تلقائياً دون فقدان أي فاتورة.</p>
-        </details>
-        <details class="faq-item">
-          <summary>هل يعمل على الأجهزة القديمة (ويندوز 7 و 32 بت)؟</summary>
-          <p>نعم، وفرنا نسخاً مخصصة لكل الأنظمة: ويندوز 10 و11 (64 و32 بت)، ويندوز 7 و8 (64 و32 بت)، بالإضافة إلى النسخة المحمولة (Portable) التي تعمل مباشرة بدون تثبيت.</p>
-        </details>
-        <details class="faq-item">
-          <summary>هل تضيع بياناتي ومبيعاتي عند تحديث البرنامج أو فرمتة الحاسوب؟</summary>
-          <p>أبداً؛ التحديث فوق النسخة القديمة يحفظ كل بياناتك تلقائياً، كما يوفر النظام نسخاً احتياطياً تلقائياً ومزامنة سحابية لاسترجاع كامل محلك في دقائق.</p>
-        </details>
-        <details class="faq-item">
-          <summary>كيف أستفيد من الأسبوع المجاني ثم أفعّل النسخة الكاملة؟</summary>
-          <p>حمّل البرنامج مباشرة من بوابة التحميل وابدأ التجربة فوراً لمدة أسبوع كامل. وعندما تقرر التفعيل، تواصل معنا عبر واتساب واختر باقتك ليتم إرسال مفتاح التفعيل فوراً.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- الفوتر -->
-  <footer>
-    <div class="container">
-      <strong style="font-size:1.15rem;">ProShop POS</strong>
-      <div class="footer-socials">
-        <a id="footerWa" href="#" target="_blank" rel="noopener noreferrer" class="social-pill bg-wa">واتساب للتفعيل والدعم</a>
-        <a id="footerFb" href="#" target="_blank" rel="noopener noreferrer" class="social-pill bg-fb">صفحتنا على فيسبوك</a>
-        <a id="footerIg" href="#" target="_blank" rel="noopener noreferrer" class="social-pill bg-ig">حسابنا على إنستغرام</a>
-      </div>
-      <p class="copyright">© 2026 ProShop POS — جميع الحقوق محفوظة</p>
-    </div>
-  </footer>
-
-  <!-- زر واتساب عائم -->
-  <a id="floatingWa" href="#" target="_blank" rel="noopener noreferrer" class="floating-wa">
-    <span>💬 اطلب أو استفسر عبر واتساب</span>
-  </a>
-
-  <!-- ===================================================================== -->
-  <!-- ⚙️ لوحة تحكم الأسعار والعروض والروابط (عدّل هنا فقط في أي وقت) ⚙️ -->
-  <!-- ===================================================================== -->
   <script>
-    const SITE_CONFIG = {
-      // 1. روابطك الأساسية
-      whatsappNumber: "213XXXXXXXXX", // ⚠️ ضع رقمك بدون صفر البداية (مثال: 213550123456)
-      facebookUrl: "https://facebook.com/YOUR_FACEBOOK_PAGE",
-      instagramUrl: "https://instagram.com/YOUR_INSTAGRAM_PAGE",
-      downloadsHubUrl: "https://proshop-pos-dz.github.io/downloads/",
+    const PROJECT_ID = "landing-pages-hub-b9203";
+    const PAGE_ID = "proshop-pos";
+    const API_URL = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/landing_pages/${PAGE_ID}`;
 
-      // 2. شريط العروض العلوي (اجعل active: false لإخفائه، أو true لإظهاره)
-      offerBanner: {
-        active: true,
-        badge: "🔥 عرض خاص",
-        text: "أسبوع مجاني للتجربة للجميع + تخفيضات الإطلاق متاحة الآن لفترة محدودة!"
-      },
+    function parseVal(v) {
+      if (!v) return null;
+      if ("stringValue" in v) return v.stringValue;
+      if ("booleanValue" in v) return v.booleanValue;
+      if ("integerValue" in v) return Number(v.integerValue);
+      if ("doubleValue" in v) return Number(v.doubleValue);
+      if ("arrayValue" in v) return (v.arrayValue.values || []).map(parseVal);
+      if ("mapValue" in v) {
+        const obj = {};
+        const fields = v.mapValue.fields || {};
+        for (const k in fields) obj[k] = parseVal(fields[k]);
+        return obj;
+      }
+      return null;
+    }
 
-      // 3. نص الفترة المجانية
-      freeTrialText: "🎁 تجربة مجانية لمدة أسبوع كامل لجميع الباقات",
+    function cleanPhone(phone) {
+      return String(phone || "").replace(/[^0-9]/g, "");
+    }
 
-      // 4. الباقات والأسعار (عدّل الأرقام هنا فقط وستتحدث الصفحة تلقائياً)
-      plans: [
-        {
-          id: "pro_combo",
-          name: "الباقة الشاملة (حاسوب + هاتف)",
-          subtitle: "مثالية لتسيير المحل ومراقبته عن بُعد في نفس الوقت",
-          popular: true,
-          badge: "الأكثر طلباً ⭐",
-          features: [
-            "تفعيل على جهاز حاسوب + هاتف معاً",
-            "مزامنة فورية بين الحاسوب والهاتف",
-            "أسبوع مجاني للتجربة قبل الدفع",
-            "يعمل بدون إنترنت (أوفلاين)",
-            "دعم الباركود وطابعة التذاكر والتقارير",
-            "تحديثات ودعم فني وتثبيت عن بُعد"
-          ],
-          prices: {
-            "3months": { current: 1999, old: 2700, label: "لمدة 3 أشهر", extraNote: "" },
-            "year":    { current: 4800, old: 5400, label: "لمدة سنة كاملة", extraNote: "" },
-            "lifetime":{ current: 19000, old: 24000, label: "دفعة واحدة مدى الحياة", extraNote: "" }
-          }
-        },
-        {
-          id: "eco_single",
-          name: "الباقة الاقتصادية (جهاز واحد)",
-          subtitle: "اختر جهازاً واحداً: حاسوب فقط أو هاتف فقط",
-          popular: false,
-          badge: "اقتصادية",
-          features: [
-            "تفعيل على جهاز واحد من اختيارك (حاسوب أو هاتف)",
-            "كامل خصائص البيع والمخزون والأرباح",
-            "أسبوع مجاني للتجربة قبل الدفع",
-            "يعمل بدون إنترنت (أوفلاين)",
-            "نسخ احتياطي تلقائي لحماية بياناتك",
-            "تحديثات ودعم فني وتثبيت عن بُعد"
-          ],
-          prices: {
-            "3months": { current: 1200, old: 1900, label: "لمدة 3 أشهر", extraNote: "" },
-            "year":    { current: 3800, old: 4400, label: "لمدة سنة كاملة", extraNote: "" },
-            "lifetime":{ current: 16000, old: 19900, label: "دفعة واحدة مدى الحياة", extraNote: "➕ إمكانية إضافة جهاز ثانٍ بـ 3000 دج فقط" }
-          }
+    async function loadLandingConfig() {
+      try {
+        const res = await fetch(API_URL, { cache: "no-store" });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (!json.fields) return;
+
+        const data = {};
+        for (const k in json.fields) data[k] = parseVal(json.fields[k]);
+
+        if (data.title) document.getElementById("page-title").textContent = data.title;
+        if (data.badge) document.getElementById("page-badge").textContent = data.badge;
+        if (data.subtitle) document.getElementById("page-subtitle").textContent = data.subtitle;
+        if (data.pwaUrl) document.getElementById("pwa-link").href = data.pwaUrl;
+
+        const phone = cleanPhone(data.whatsapp);
+        const defaultMsg = encodeURIComponent(data.whatsappText || "مرحباً، أريد الاستفسار عن برنامج ProShop POS");
+        const waBtn = document.getElementById("wa-link");
+        if (phone.length >= 9) {
+          waBtn.href = `https://wa.me/${phone}?text=${defaultMsg}`;
+        } else {
+          waBtn.classList.add("hidden");
         }
-      ]
-    };
 
-    // ==================== محرك تشغيل الصفحة (لا تحتاج لتعديله) ====================
-    function formatDZD(num) {
-      return Number(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-    }
+        const fbBtn = document.getElementById("fb-link");
+        const igBtn = document.getElementById("ig-link");
+        const socialRow = document.getElementById("social-row");
+        let hasSocial = false;
+        if (data.facebook) { fbBtn.href = data.facebook; fbBtn.classList.remove("hidden"); hasSocial = true; }
+        if (data.instagram) { igBtn.href = data.instagram; igBtn.classList.remove("hidden"); hasSocial = true; }
+        if (hasSocial) {
+          socialRow.classList.remove("hidden");
+          if (!data.facebook || !data.instagram) socialRow.style.gridTemplateColumns = "1fr";
+        }
 
-    function waLink(message) {
-      return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
-    }
+        // عرض الباقات بالنظام الهجين
+        if (data.showPricing !== false && Array.isArray(data.packages) && data.packages.length > 0) {
+          const listEl = document.getElementById("pricing-list");
+          listEl.innerHTML = "";
+          data.packages.forEach((pkg) => {
+            const hasPrice = pkg.price && String(pkg.price).trim() !== "";
+            const featuresHtml = String(pkg.features || "")
+              .split("\n")
+              .map((line) => line.trim())
+              .filter(Boolean)
+              .map((line) => `<li>${line}</li>`)
+              .join("");
 
-    // تطبيق الإعدادات العامة والروابط
-    const offerBar = document.getElementById("offerBar");
-    if (!SITE_CONFIG.offerBanner.active) {
-      offerBar.classList.add("hidden");
-    } else {
-      document.getElementById("offerBadge").textContent = SITE_CONFIG.offerBanner.badge;
-      document.getElementById("offerText").textContent = SITE_CONFIG.offerBanner.text;
-    }
+            const pkgMsg = encodeURIComponent(
+              hasPrice
+                ? `مرحباً، أريد طلب تفعيل "${pkg.name}" (${pkg.price}) لبرنامج ProShop POS`
+                : `مرحباً، أريد الاستفسار عن سعر وتفعيل "${pkg.name}" لبرنامج ProShop POS`
+            );
 
-    document.getElementById("trialBadgeText").textContent = SITE_CONFIG.freeTrialText;
-    document.getElementById("heroDownloadBtn").href = SITE_CONFIG.downloadsHubUrl;
-    document.getElementById("ctaDownloadBtn").href = SITE_CONFIG.downloadsHubUrl;
+            const ctaHref = phone.length >= 9 ? `https://wa.me/${phone}?text=${pkgMsg}` : "#";
+            const ctaLabel = hasPrice ? "اطلب التفعيل عبر واتساب ←" : "استفسر عن السعر عبر واتساب ←";
 
-    const defaultWa = waLink("مرحباً، أريد الاستفسار عن برنامج ProShop POS والاستفادة من الأسبوع المجاني");
-    document.getElementById("ctaWhatsappBtn").href = defaultWa;
-    document.getElementById("footerWa").href = defaultWa;
-    document.getElementById("floatingWa").href = defaultWa;
-    document.getElementById("footerFb").href = SITE_CONFIG.facebookUrl;
-    document.getElementById("footerIg").href = SITE_CONFIG.instagramUrl;
-
-    // بناء بطاقات الأسعار حسب المدة المختارة
-    let currentDuration = "year";
-    const pricingGrid = document.getElementById("pricingGrid");
-
-    function renderPricing(duration) {
-      currentDuration = duration;
-      pricingGrid.innerHTML = SITE_CONFIG.plans.map(plan => {
-        const p = plan.prices[duration];
-        const hasDiscount = p.old && p.old > p.current;
-        const discountPct = hasDiscount ? Math.round(((p.old - p.current) / p.old) * 100) : 0;
-        const orderMsg = `مرحباً، أريد طلب برنامج ProShop POS:\n- الباقة: ${plan.name}\n- المدة: ${p.label}\n- السعر: ${formatDZD(p.current)} دج`;
-
-        return `
-          <div class="plan-card ${plan.popular ? "popular" : ""}">
-            ${plan.popular ? `<span class="plan-badge">${plan.badge}</span>` : ""}
-            <div>
-              <h3 class="plan-title">${plan.name}</h3>
-              <p class="plan-sub">${plan.subtitle}</p>
-              <div class="price-box">
-                ${hasDiscount ? `
-                  <div class="old-price-row">
-                    <span class="old-price">${formatDZD(p.old)} دج</span>
-                    <span class="discount-badge">تخفيض -${discountPct}%</span>
-                  </div>
-                ` : ""}
-                <div class="current-price">${formatDZD(p.current)} <small>دج</small></div>
-                <div class="price-period">${p.label}</div>
-                ${p.extraNote ? `<div class="addon-note">${p.extraNote}</div>` : ""}
+            const card = document.createElement("div");
+            card.className = `pkg-card ${pkg.featured ? "featured" : ""}`;
+            card.innerHTML = `
+              <div class="pkg-head">
+                <span class="pkg-name">${pkg.name || ""}</span>
+                ${pkg.badge ? `<span class="pkg-badge">${pkg.badge}</span>` : ""}
               </div>
-              <ul class="plan-features">
-                ${plan.features.map(f => `<li><span class="check">✓</span><span>${f}</span></li>`).join("")}
-              </ul>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              <a href="${waLink(orderMsg)}" target="_blank" rel="noopener noreferrer" class="btn ${plan.popular ? "btn-primary" : "btn-amber"}" style="width:100%;">
-                💬 اطلب هذه الباقة عبر واتساب
-              </a>
-              <a href="${SITE_CONFIG.downloadsHubUrl}" class="btn btn-outline btn-sm" style="width:100%;">
-                ⬇️ جرّبها مجاناً لمدة أسبوع أولاً
-              </a>
-            </div>
-          </div>
-        `;
-      }).join("");
+              <div class="pkg-price-row">
+                ${
+                  hasPrice
+                    ? `<span class="pkg-price">${pkg.price}</span>
+                       ${pkg.oldPrice ? `<span class="pkg-old">${pkg.oldPrice}</span>` : ""}
+                       ${pkg.period ? `<span class="pkg-period">/ ${pkg.period}</span>` : ""}`
+                    : `<span class="pkg-inquire">💬 السعر عند الطلب (عرض خاص للتجار)</span>`
+                }
+              </div>
+              ${featuresHtml ? `<ul class="pkg-features">${featuresHtml}</ul>` : ""}
+              <a class="pkg-cta" href="${ctaHref}" target="_blank" rel="noopener noreferrer">${ctaLabel}</a>
+            `;
+            listEl.appendChild(card);
+          });
+          document.getElementById("pricing-section").classList.remove("hidden");
+        }
+      } catch (e) {
+        console.warn("Landing config fallback:", e);
+      }
     }
 
-    document.querySelectorAll(".switch-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".switch-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderPricing(btn.dataset.duration);
-      });
-    });
-
-    renderPricing(currentDuration);
+    loadLandingConfig();
   </script>
 </body>
 </html>
