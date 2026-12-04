@@ -945,14 +945,13 @@
               <h3 class="plan-title">${plan.name || ""}</h3>
               <p class="plan-sub">${plan.subtitle || ""}</p>
               <div class="price-box">
-                ${hasPrice ? `
-                  ${hasDiscount ? `
+                ${hasDiscount ? `
                     <div class="old-price-row">
-                      <span class="old-price">${formatDZD(oldNum)} دج</span>
-                      <span class="discount-badge">تخفيض -${discountPct}%</span>
+                      <span class="old-price"><span dir="ltr">${formatDZD(oldNum)}</span> دج</span>
+                      <span class="discount-badge">تخفيض <span dir="ltr">-${discountPct}%</span></span>
                     </div>
                   ` : ""}
-                  <div class="current-price">${formatDZD(currentNum)} <small>دج</small></div>
+                  <div class="current-price"><span dir="ltr">${formatDZD(currentNum)}</span> <small>دج</small></div>
                   <div class="price-period">${p.label || ""}</div>
                 ` : `
                   <div class="inquire-price">💬 السعر عند الطلب (عرض خاص للتجار)</div>
