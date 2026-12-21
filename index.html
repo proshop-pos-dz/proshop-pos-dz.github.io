@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ProShop POS | نظام تسيير المحلات ونقاط البيع الاحترافي في الجزائر</title>
-  <meta name="description" content="نظام ProShop POS لتسيير المحلات والمخزون ونقاط البيع على الحاسوب والهاتف بدون إنترنت. جرب البرنامج مجاناً لمدة أسبوع كامل." />
+  <title>ProShop POS | نظام تسيير المحلات ونقاط البيع — بالهاتف فقط أو الحاسوب مدى الحياة</title>
+  <meta name="description" content="نظام ProShop POS لتسيير المحلات والمخزون ونقاط البيع بالهاتف فقط، للباعة المتنقلين، أو على الحاسوب بدون إنترنت وبدون اشتراكات شهرية. جرّبه مجاناً لمدة 7 أيام." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -172,10 +172,10 @@
       margin-bottom: 18px;
     }
     .hero h1 {
-      font-size: clamp(1.9rem, 4.5vw, 3.1rem);
+      font-size: clamp(1.85rem, 4.4vw, 3.05rem);
       font-weight: 900;
-      line-height: 1.3;
-      max-width: 820px;
+      line-height: 1.32;
+      max-width: 880px;
       margin: 0 auto 16px;
     }
     .hero h1 span {
@@ -186,8 +186,30 @@
     .hero p {
       color: var(--muted);
       font-size: clamp(0.95rem, 2vw, 1.12rem);
-      max-width: 660px;
-      margin: 0 auto 28px;
+      max-width: 720px;
+      margin: 0 auto 22px;
+    }
+    .audience-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .audience-pill {
+      background: rgba(17, 25, 44, 0.9);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .audience-pill.highlight {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
     }
     .hero-actions {
       display: flex;
@@ -213,7 +235,7 @@
     section { padding: 64px 0; }
     .section-head {
       text-align: center;
-      max-width: 650px;
+      max-width: 680px;
       margin: 0 auto 40px;
     }
     .section-tag {
@@ -230,10 +252,10 @@
     }
     .section-head p { color: var(--muted); font-size: 0.94rem; }
 
-    /* المميزات */
+    /* المميزات (6 نقاط قوة + شريط الأساسيات الـ 4) */
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 18px;
     }
     .feature-card {
@@ -244,6 +266,10 @@
       transition: border-color 0.2s, transform 0.2s;
     }
     .feature-card:hover { border-color: rgba(16, 185, 129, 0.5); transform: translateY(-3px); }
+    .feature-card.featured {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.11) 0%, var(--card) 55%);
+    }
     .feature-icon {
       width: 46px;
       height: 46px;
@@ -256,8 +282,47 @@
       font-size: 1.35rem;
       margin-bottom: 14px;
     }
-    .feature-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; line-height: 1.45; }
     .feature-card p { font-size: 0.86rem; color: var(--muted); }
+
+    .essentials-strip {
+      margin-top: 28px;
+      background: rgba(13, 20, 36, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px;
+    }
+    .essentials-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #fcd34d;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .essentials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .essential-item {
+      background: rgba(17, 25, 44, 0.75);
+      border: 1px solid rgba(30, 45, 74, 0.85);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .essential-item strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+    .essential-item span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
 
     /* شاشات البرنامج */
     .screens-section { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -301,56 +366,27 @@
     .screen-body h3 { font-size: 1.04rem; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
     .screen-body p { font-size: 0.85rem; color: var(--muted); }
 
-    /* الباقات والأسعار */
-    .duration-switcher {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 32px;
-    }
-    .switcher-box {
-      display: inline-flex;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 6px;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .switch-btn {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      padding: 10px 20px;
-      border-radius: 11px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 800;
-      cursor: pointer;
+    /* الباقات والأسعار (مدى الحياة فقط) */
+    .lifetime-banner {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
-    }
-    .switch-btn.active {
-      background: var(--emerald);
-      color: #022c22;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
-    }
-    .save-tag {
-      font-size: 0.68rem;
-      background: rgba(245, 158, 11, 0.2);
-      color: #fbbf24;
-      padding: 2px 7px;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      padding: 8px 18px;
       border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 28px;
     }
-    .switch-btn.active .save-tag { background: #022c22; color: #34d399; }
+    .pricing-center { text-align: center; }
 
     .pricing-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 24px;
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
     }
     .plan-card {
@@ -380,7 +416,7 @@
       padding: 4px 12px;
       border-radius: 999px;
     }
-    .plan-title { font-size: 1.25rem; font-weight: 900; margin-bottom: 4px; }
+    .plan-title { font-size: 1.22rem; font-weight: 900; margin-bottom: 4px; }
     .plan-sub { font-size: 0.85rem; color: var(--muted); }
     .price-box {
       margin: 18px 0 8px;
@@ -423,7 +459,7 @@
       color: #fcd34d;
       line-height: 1.4;
     }
-    .price-period { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .price-period { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
     .addon-note {
       margin-top: 10px;
       padding: 8px 12px;
@@ -466,11 +502,11 @@
       text-align: center;
     }
     .trial-cta h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; margin-bottom: 10px; }
-    .trial-cta p { color: #cbd5e1; max-width: 600px; margin: 0 auto 22px; font-size: 0.94rem; }
+    .trial-cta p { color: #cbd5e1; max-width: 640px; margin: 0 auto 22px; font-size: 0.94rem; }
 
     /* الأسئلة الشائعة */
     .faq-list {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -492,9 +528,9 @@
       align-items: center;
       gap: 12px;
     }
-    details.faq-item summary::after { content: '+'; font-size: 1.3rem; color: var(--emerald); }
+    details.faq-item summary::after { content: '+'; font-size: 1.3rem; color: var(--emerald); flex-shrink: 0; }
     details.faq-item[open] summary::after { content: '−'; }
-    details.faq-item p { margin-top: 12px; color: var(--muted); font-size: 0.88rem; }
+    details.faq-item p { margin-top: 12px; color: var(--muted); font-size: 0.88rem; line-height: 1.8; }
 
     /* الفوتر */
     footer {
@@ -557,6 +593,7 @@
       .nav-links { display: none; }
       .hero { padding: 44px 0 40px; }
       section { padding: 48px 0; }
+      .essentials-strip { padding: 18px 16px; }
     }
   </style>
 </head>
@@ -590,60 +627,97 @@
   <!-- Hero -->
   <header class="hero">
     <div class="container">
-      <div class="trial-badge" id="trialBadgeText">🎁 تجربة مجانية لمدة أسبوع كامل لجميع الباقات</div>
-      <h1>سيّر محلك، مخزونك، وأرباحك بذكاء مع <span>ProShop POS</span></h1>
-      <p>نظام نقاط بيع وتسيير محلات متكامل يعمل على <strong>الحاسوب والهاتف</strong>، حتى بدون إنترنت. مصمم خصيصاً لسرعة البيع بالباركود، ضبط الديون، ومراقبة أرباحك الصافية لحظة بلحظة.</p>
+      <div class="trial-badge" id="trialBadgeText">🎁 تجربة مجانية كاملة لمدة 7 أيام — بدون اشتراكات شهرية</div>
+      <h1>حارس محلك ومُضاعِف أرباحك… <span>بالهاتف فقط، للبائع المتنقل، أو على الحاسوب</span></h1>
+      <p>سواءً كنت تدير محلك من <strong>هاتفك فقط بدون حاسوب</strong>، أو تعمل كـ<strong>بائع متنقّل وموزّع</strong>، أو تملك محلاً بحاسوب — بعْ بسرعة البرق بدون إنترنت، راقب عمّالك وأرباحك لحظياً، واحمِ بياناتك في حسابك الخاص <strong>مدى الحياة بدون اشتراكات</strong>.</p>
+
+      <div class="audience-strip">
+        <span class="audience-pill highlight">📱 محلات تعمل بالهاتف فقط</span>
+        <span class="audience-pill highlight">🚚 الباعة المتنقلون والموزعون</span>
+        <span class="audience-pill">🏪 أصحاب المحلات بحاسوب</span>
+        <span class="audience-pill">🌐 أصحاب المتاجر الإلكترونية</span>
+      </div>
+
       <div class="hero-actions">
-        <a id="heroDownloadBtn" href="https://proshop-pos-dz.github.io/downloads/" class="btn btn-primary">⬇️ تحميل التجربة المجانية (أسبوع كامل)</a>
-        <a href="#pricing" class="btn btn-outline">💳 مشاهدة الباقات والأسعار</a>
+        <a id="heroDownloadBtn" href="https://proshop-pos-dz.github.io/downloads/" class="btn btn-primary">⬇️ جرّب النسخة الكاملة مجاناً (7 أيام)</a>
+        <a href="#pricing" class="btn btn-outline">💳 مشاهدة باقات مدى الحياة</a>
       </div>
       <div class="trust-strip">
-        <span>✅ يعمل أوفلاين بدون إنترنت</span>
-        <span>✅ يدعم ويندوز 7 / 8 / 10 / 11</span>
-        <span>✅ تطبيق هاتف أندرويد وآيفون</span>
+        <span>✅ دفعة واحدة مدى الحياة (0 اشتراكات)</span>
+        <span>✅ يعمل أوفلاين 100% بدون إنترنت</span>
+        <span>✅ يدعم الهاتف وويندوز 7 / 8 / 10 / 11</span>
         <span>✅ تثبيت ومرافقة عن بُعد</span>
       </div>
     </div>
   </header>
 
-  <!-- أهم المميزات -->
+  <!-- أهم المميزات (6 نقاط قوة + شريط الأساسيات الـ 4) -->
   <section id="features">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">لماذا يختاره أصحاب المحلات؟</span>
-        <h2>كل ما يحتاجه محلك في برنامج واحد سريع</h2>
-        <p>ودّع الدفاتر الورقية والأخطاء الحسابية؛ نظام خفيف يعمل بسلاسة حتى على الأجهزة المتوسطة والقديمة.</p>
+        <span class="section-tag">لماذا يختاره أصحاب المحلات والباعة؟</span>
+        <h2>ميزات حقيقية تحمي أرباحك وتُغنيك عن الاشتراكات</h2>
+        <p>مصمّم للعمل بالهاتف وحده أو على الحاسوب، خفيف جداً وسهل التعلّم في دقائق.</p>
       </div>
+
       <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">⚡</div>
-          <h3>بيع سريع بالباركود</h3>
-          <p>إصدار تذاكر البيع في ثانيتين مع دعم كامل لقارئ الباركود (AZERTY) والبيع بالعلبة وطابعات التذاكر الحرارية (80mm و 58mm).</p>
-        </div>
-        <div class="feature-card">
+        <div class="feature-card featured">
           <div class="feature-icon">📱</div>
-          <h3>مراقبة وجرد من الهاتف</h3>
-          <p>تابع مبيعات محلك وأرباحك من هاتفك أينما كنت، واستعمل كاميرا الهاتف لجرد السلع وتحديث الأسعار فوراً.</p>
+          <h3>لا تملك حاسوباً؟ أو تعمل كبائع متنقّل؟ هاتفك وحده يكفي!</h3>
+          <p>لست مجبراً على شراء حاسوب ولا طابعة ولا قارئ باركود لتُنظّم تجارتك. افتح البرنامج من هاتفك مباشرةً، امسح الباركود بالكاميرا، سجّل مبيعاتك وديون زبائنك في المحل أو في الطريق بدون إنترنت، وأرسل الوصل عبر واتساب أو SMS بضغطة زر.</p>
         </div>
+
         <div class="feature-card">
-          <div class="feature-icon">📶</div>
-          <h3>يعمل بدون إنترنت 100%</h3>
-          <p>انقطاع الإنترنت لا يوقف البيع أبداً؛ يعمل البرنامج بكامل قوته أوفلاين ويزامن البيانات تلقائياً عند عودة الاتصال.</p>
+          <div class="feature-icon">♾️</div>
+          <h3>تدفع مرة واحدة مدى الحياة… وبياناتك ملكك وحدك</h3>
+          <p>لا اشتراكات شهرية، لا مصاريف سيرفر، ولا توقف عند انقطاع الإنترنت. بياناتك محفوظة في جهازك مع نسخة احتياطية تلقائية في حسابك الشخصي على Google Drive لا يطّلع عليها أحد غيرك.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">📊</div>
-          <h3>تقارير أرباح صافية دقيقة</h3>
-          <p>اعرف ربحك الحقيقي اليومي والشهري، أكثر السلع مبيعاً، المصاريف، وتنبيهات السلع التي قاربت على النفاد.</p>
-        </div>
+
         <div class="feature-card">
           <div class="feature-icon">🛡️</div>
-          <h3>نسخ احتياطي وحماية تلقائية</h3>
-          <p>حفظ تلقائي لقاعدة بياناتك عند كل إغلاق مع تنبيهات فورية على تيليغرام لحماية محلك من أي تلاعب.</p>
+          <h3>حارس شخصي لمحلك ضد التلاعب والأخطاء</h3>
+          <p>قفل سري ثانٍ يُخفي أسعار الشراء والأرباح الصافية عن العمّال، مع تنبيهات فورية تصلك على هاتفك في تلغرام عند إلغاء أي فاتورة، منح تخفيض كبير، تعديل مخزون يدوياً، أو حدوث عجز في الصندوق.</p>
         </div>
+
         <div class="feature-card">
-          <div class="feature-icon">👥</div>
-          <h3>تسيير الديون والموردين والعمال</h3>
-          <p>متابعة دقيقة لديون الزبائن ومستحقات الموردين، مع صلاحيات محددة لكل عامل ووردية (Shifts).</p>
+          <div class="feature-icon">🤖</div>
+          <h3>راقب محلك من هاتفك 24/7 مجاناً</h3>
+          <p>اسأل مساعدك الشخصي على تلغرام بضغطة زر عن مبيعات وأرباح اليوم، الديون، أو النواقص، وتصفّح حالة محلك بالكامل من أي ولاية حتى لو كان حاسوب المحل مطفأً.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📶</div>
+          <h3>حوّل هواتف عمّالك إلى كاشير وجهاز جرد بدون إنترنت</h3>
+          <p>عبر Wi-Fi المحل فقط، امسح كود QR بهاتف العامل ليبيع في أوقات الزحمة أو يجرد الرفوف بكاميرا الهاتف، وكل شيء يتحدّث لحظياً على الحاسوب الرئيسي.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h3>يتشكّل على مقاس نشاطك… ومربوط بمتجرك الإلكتروني</h3>
+          <p>خفيف جداً ويعمل حتى على أقدم الحواسيب (Windows 7)، يُخصّص حسب نوع تجارتك (تجميل، هواتف، سوبرماركت، ملابس، توزيع…)، وعند نفاد آخر قطعة في محلك تتحول تلقائياً إلى «نفدت الكمية» في موقعك الإلكتروني لتتفادى البيع المزدوج.</p>
+        </div>
+      </div>
+
+      <!-- شريط الأساسيات الـ 4 -->
+      <div class="essentials-strip">
+        <div class="essentials-title">✨ وبالطبع… جميع أساسيات التسيير الاحترافي مضمونة في كل نسخة:</div>
+        <div class="essentials-grid">
+          <div class="essential-item">
+            <strong>⚡ شاشة بيع فائقة السرعة</strong>
+            <span>دعم قارئ الباركود وكاميرا الهاتف، البيع بالتجزئة والجملة والعلبة، وخدمة عدة زبائن في نفس الوقت دون انتظار.</span>
+          </div>
+          <div class="essential-item">
+            <strong>🖨️ طباعة احترافية لجميع الطابعات</strong>
+            <span>وصولات حرارية (80mm / 58mm)، ملصقات باركود (Xprinter)، وفواتير رسمية جزائرية A4 / A5 ووصل تسليم (BL).</span>
+          </div>
+          <div class="essential-item">
+            <strong>📒 إدارة كاملة للديون والمشتريات</strong>
+            <span>سجل زبائن وموردين، تحديد سقف دين لكل زبون، وتنبيهات تلقائية عند اقتراب نفاد السلع أو انتهاء صلاحيتها.</span>
+          </div>
+          <div class="essential-item">
+            <strong>📊 نقل سهل لبياناتك بملفات Excel</strong>
+            <span>استيراد وتصدير مئات المنتجات وجرد المخزون والتقارير بملفات Excel في ثوانٍ معدودة.</span>
+          </div>
         </div>
       </div>
     </div>
@@ -655,7 +729,7 @@
       <div class="section-head">
         <span class="section-tag">نظرة من داخل النظام</span>
         <h2>أهم شاشات برنامج ProShop POS</h2>
-        <p>واجهة عربية حديثة ومريحة للعين (مع الوضع الليلي والنهاري)، سهلة التعلم في أقل من 10 دقائق.</p>
+        <p>واجهة عربية حديثة ومريحة للعين، سهلة التعلّم في أقل من 10 دقائق على الحاسوب والهاتف.</p>
       </div>
       <div class="screens-grid">
         <article class="screen-card">
@@ -665,7 +739,7 @@
           </div>
           <div class="screen-body">
             <h3>🛒 واجهة نقطة البيع السريعة (POS)</h3>
-            <p>تمرير المنتجات بالباركود أو البحث السريع، تطبيق التخفيضات، حساب الصرف، وطباعة التذكرة بضغطة زر واحدة.</p>
+            <p>تمرير المنتجات بالباركود أو البحث السريع، البيع بالتجزئة والجملة والعلبة، حساب الصرف، وطباعة التذكرة أو إرسالها عبر واتساب بضغطة زر.</p>
           </div>
         </article>
 
@@ -676,7 +750,7 @@
           </div>
           <div class="screen-body">
             <h3>📦 إدارة المخزون والجرد السريع</h3>
-            <p>إضافة السلع بأسعار الشراء والجملة والتجزئة والعلبة، طباعة ملصقات الباركود، وتنبيه تلقائي عند نقص الكمية.</p>
+            <p>إضافة السلع بأسعار الشراء والجملة والتجزئة والعلبة، طباعة ملصقات الباركود، وتنبيهات تلقائية عند نقص الكمية أو اقتراب انتهاء الصلاحية.</p>
           </div>
         </article>
 
@@ -687,39 +761,35 @@
           </div>
           <div class="screen-body">
             <h3>📈 لوحة التقارير والأرباح الصافية</h3>
-            <p>ملخص شامل للمداخيل، المصاريف، الفائدة الصافية، وأرشيف المبيعات مع إمكانية التصفية حسب التاريخ أو العامل.</p>
+            <p>ملخص شامل للمداخيل، المصاريف، الفائدة الصافية، وأرشيف المبيعات مع قفل سري ثانٍ يحمي أرقام أرباحك وأسعار شرائك عن العمّال.</p>
           </div>
         </article>
 
         <article class="screen-card">
           <div class="screen-media">
-            <img src="images/mobile.jpg" alt="تطبيق الهاتف PWA" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <img src="images/mobile.jpg" alt="تطبيق الهاتف" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
             <div class="screen-placeholder" style="display:none;"><strong>📱 تطبيق الهاتف والمراقبة</strong>ارفع الصورة باسم images/mobile.jpg لتظهر هنا تلقائياً</div>
           </div>
           <div class="screen-body">
-            <h3>📱 تطبيق الهاتف (أندرويد وآيفون)</h3>
-            <p>راقب الصندوق والمبيعات عن بُعد من هاتفك، وقم بجرد السلع بكاميرا الهاتف مع مزامنة فورية مع الحاسوب.</p>
+            <h3>📱 تطبيق الهاتف (لوحده أو مربوطاً بالحاسوب)</h3>
+            <p>اعمل بهاتفك وحده بدون حاسوب (للمحلات الصغيرة والباعة المتنقلين)، أو اربطه بالحاسوب عبر Wi-Fi للجرد والبيع بدون إنترنت ومراقبة محلك عن بُعد عبر Google Drive وتلغرام.</p>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- الباقات والأسعار الديناميكية -->
+  <!-- الباقات والأسعار (دفعة واحدة مدى الحياة فقط) -->
   <section id="pricing">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">أسعار واضحة ومناسبة لكل محل</span>
-        <h2>اختر الباقة المناسبة لنشاطك</h2>
-        <p id="pricingSubtitle">جميع الباقات تشمل أسبوعاً مجانياً للتجربة الكاملة قبل الدفع، مع دعم فني وتحديثات.</p>
+        <span class="section-tag">تدفع مرة واحدة فقط… بدون أي اشتراكات</span>
+        <h2>اختر باقتك مدى الحياة</h2>
+        <p id="pricingSubtitle">جميع الباقات تشمل 7 أيام مجانية للتجربة الكاملة قبل الدفع، مع دعم فني ونقل مجاني للمفتاح عند الفورمات.</p>
       </div>
 
-      <div class="duration-switcher">
-        <div class="switcher-box" role="tablist">
-          <button class="switch-btn" data-duration="3months">3 أشهر</button>
-          <button class="switch-btn active" data-duration="year">سنة كاملة <span class="save-tag">الأكثر اختياراً</span></button>
-          <button class="switch-btn" data-duration="lifetime">مدى الحياة <span class="save-tag">توفير أكبر</span></button>
-        </div>
+      <div class="pricing-center">
+        <div class="lifetime-banner">♾️ ترخيص دائم مدى الحياة — بدون تجديد شهري ولا سنوي</div>
       </div>
 
       <div id="pricingGrid" class="pricing-grid">
@@ -736,8 +806,8 @@
   <section>
     <div class="container">
       <div class="trial-cta">
-        <h2>لست متأكداً بعد؟ جرّب البرنامج مجاناً لمدة أسبوع كامل!</h2>
-        <p>حمّل النسخة المناسبة لجهازك (ويندوز 7/8/10/11 أو الهاتف) وجرّب جميع الخصائص داخل محلك بدون أي التزام مالي قبل الشراء.</p>
+        <h2>لست متأكداً بعد؟ جرّب النسخة الكاملة مجاناً لمدة 7 أيام!</h2>
+        <p>حمّل البرنامج على حاسوبك (ويندوز 7/8/10/11) أو افتحه من هاتفك فقط، وجرّب البيع، الطباعة، ومراقبة تلغرام في محلك الحقيقي بدون أي التزام مالي قبل الشراء.</p>
         <div class="hero-actions" style="margin-bottom:0;">
           <a id="ctaDownloadBtn" href="https://proshop-pos-dz.github.io/downloads/" class="btn btn-amber">⬇️ الذهاب لبوابة التحميل المباشر</a>
           <a id="ctaWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">💬 تحدث معنا عبر واتساب</a>
@@ -746,29 +816,53 @@
     </div>
   </section>
 
-  <!-- الأسئلة الشائعة -->
+  <!-- الأسئلة الشائعة (10 أسئلة شاملة) -->
   <section id="faq">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">إجابات سريعة</span>
+        <span class="section-tag">إجابات واضحة وصريحة</span>
         <h2>الأسئلة الشائعة</h2>
       </div>
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>هل يعمل البرنامج إذا انقطعت الإنترنت في المحل؟</summary>
-          <p>نعم، يعمل ProShop POS بنسبة 100% بدون إنترنت على الحاسوب والهاتف، وعند عودة الإنترنت تتم المزامنة السحابية تلقائياً دون فقدان أي فاتورة.</p>
+          <summary>1. هل يوجد اشتراك شهري أو مصاريف تجديد سنوية؟</summary>
+          <p>لا، الدفع يتم <strong>مرة واحدة فقط مدى الحياة</strong>. لا توجد أي اشتراكات شهرية، ولا مصاريف سيرفر، ولا رسوم مخفية.</p>
         </details>
         <details class="faq-item">
-          <summary>هل يعمل على الأجهزة القديمة (ويندوز 7 و 32 بت)؟</summary>
-          <p>نعم، وفرنا نسخاً مخصصة لكل الأنظمة: ويندوز 10 و11 (64 و32 بت)، ويندوز 7 و8 (64 و32 بت)، بالإضافة إلى النسخة المحمولة (Portable) التي تعمل مباشرة بدون تثبيت.</p>
+          <summary>2. لا أملك حاسوباً ولا طابعة (أو أعمل كبائع متنقّل)، هل يمكنني العمل بالهاتف فقط؟</summary>
+          <p>نعم، البرنامج مصمّم ليعمل بالكامل على هاتفك وحده بدون حاسوب ولا طابعة ولا قارئ باركود. تمسح الباركود بكاميرا الهاتف، تسجّل مبيعاتك وديون زبائنك في المحل أو في الطريق بدون إنترنت، وترسل الوصل لزبونك عبر <strong>واتساب أو SMS</strong> بضغطة زر.</p>
         </details>
         <details class="faq-item">
-          <summary>هل تضيع بياناتي ومبيعاتي عند تحديث البرنامج أو فرمتة الحاسوب؟</summary>
-          <p>أبداً؛ التحديث فوق النسخة القديمة يحفظ كل بياناتك تلقائياً، كما يوفر النظام نسخاً احتياطياً تلقائياً ومزامنة سحابية لاسترجاع كامل محلك في دقائق.</p>
+          <summary>3. هل يتوقف البيع إذا انقطع الإنترنت في المحل؟</summary>
+          <p>أبداً. البرنامج يعمل <strong>100% بدون إنترنت</strong>؛ يمكنك البيع، الطباعة، تسجيل الديون، وحتى ربط هواتف العمّال بالحاسوب الرئيسي عبر Wi-Fi المحل لبيع أو جرد السلع دون الحاجة لاتصال بالإنترنت.</p>
         </details>
         <details class="faq-item">
-          <summary>كيف أستفيد من الأسبوع المجاني ثم أفعّل النسخة الكاملة؟</summary>
-          <p>حمّل البرنامج مباشرة من بوابة التحميل وابدأ التجربة فوراً لمدة أسبوع كامل. وعندما تقرر التفعيل، تواصل معنا عبر واتساب واختر باقتك ليتم إرسال مفتاح التفعيل فوراً.</p>
+          <summary>4. ماذا لو تعطل حاسوبي أو قمت بعمل فورمات؟ هل تضيع بياناتي أو أخسر المفتاح؟</summary>
+          <p>بياناتك في أمان تام: البرنامج يحفظ نسخة احتياطية يومية تلقائياً في حاسوبك، ويرفع نسخة ثانية تلقائياً كل 10 دقائق إلى <strong>حسابك الشخصي على Google Drive</strong>، فتسترجع كل شيء (المخزون، الديون، والمبيعات) في أقل من دقيقة. أما مفتاح التفعيل، فنقوم بـ <strong>نقله لجهازك الجديد مجاناً</strong> بمجرد تواصلك معنا.</p>
+        </details>
+        <details class="faq-item">
+          <summary>5. هل يمكن للشركة أو لأي شخص آخر الاطلاع على أرباحي وديون زبائني؟</summary>
+          <p>لا نهائياً. بياناتك مخزّنة في جهازك وفي حسابك الشخصي على Google Drive فقط، ولا نحتفظ بأي نسخة من مبيعاتك أو أرقامك على سيرفراتنا. خصوصية تجارتك مضمونة 100%.</p>
+        </details>
+        <details class="faq-item">
+          <summary>6. على كم جهاز يعمل المفتاح الواحد؟</summary>
+          <p>المفتاح الواحد مخصّص <strong>لمحل واحد</strong> (يشمل حاسوب المحل الرئيسي + هاتف المدير للمراقبة)، مع إمكانية ربط هواتف العمّال داخل نفس المحل عبر Wi-Fi مجاناً. وإذا كان لديك فرع ثانٍ مستقل، تحصل على <strong>تخفيض خاص</strong> على المفتاح الثاني.</p>
+        </details>
+        <details class="faq-item">
+          <summary>7. حاسوبي قديم (Windows 7)، هل سيعمل البرنامج عليه بسلاسة؟ وهل يدعم طابعتي؟</summary>
+          <p>نعم، البرنامج خفيف جداً وله نسخ مخصصة حتى لأقدم الحواسيب (<strong>Windows 7</strong> بنظامي 32 و64 بت) بالإضافة لنسخة محمولة تعمل من مفتاح USB. كما يدعم تلقائياً طابعات الوصلات الحرارية (80mm / 58mm)، وطابعات الباركود (مثل Xprinter)، وطابعات الفواتير العادية (A4 / A5).</p>
+        </details>
+        <details class="faq-item">
+          <summary>8. لديّ عمّال في المحل، كيف أمنعهم من رؤية أرباحي أو التلاعب بالفواتير؟</summary>
+          <p>البرنامج يوفّر لك <strong>قفلاً سرياً ثانياً</strong> يُخفي أسعار الشراء والأرباح الصافية ورأس المال عن أي عامل حتى لو كان يستخدم البرنامج. كما يصلك <strong>إشعار فوري على تلغرام</strong> بمجرد أن يُلغي العامل فاتورة، يمنح تخفيضاً كبيراً، يعدّل كمية منتج يدوياً، أو يُغلق الصندوق بعجز.</p>
+        </details>
+        <details class="faq-item">
+          <summary>9. لديّ متجر إلكتروني، هل يمكن ربطه بالبرنامج؟</summary>
+          <p>نعم، البرنامج جاهز للربط التلقائي بمتجرك الإلكتروني (خيار اختياري): بمجرد نفاد آخر قطعة من منتج في محلك تتحول حالته تلقائياً إلى «نفدت الكمية» في الموقع، مع إمكانية حجز آخر قطعة للمحل لتفادي البيع المزدوج.</p>
+        </details>
+        <details class="faq-item">
+          <summary>10. كيف أتأكد أن البرنامج يناسب محلي قبل الشراء؟</summary>
+          <p>تستفيد من <strong>تجربة مجانية كاملة لمدة 7 أيام</strong> بدون أي التزام؛ جرّب فيها البيع، الطباعة، مراقبة الهاتف، وتنبيهات تلغرام داخل محلك الحقيقي، ولا تدفع إلا بعد أن تتأكد بنفسك أنه يوفّر وقتك ويحمي أرباحك.</p>
         </details>
       </div>
     </div>
@@ -803,42 +897,37 @@
       instagram: "",
       downloadsHubUrl: "https://proshop-pos-dz.github.io/downloads/",
       offerActive: true,
-      offerBadge: "🔥 عرض خاص",
-      offerText: "أسبوع مجاني للتجربة للجميع + تخفيضات الإطلاق متاحة الآن لفترة محدودة!",
-      freeTrialText: "🎁 تجربة مجانية لمدة أسبوع كامل لجميع الباقات",
+      offerBadge: "🔥 عرض الإطلاق",
+      offerText: "تجربة مجانية كاملة لمدة 7 أيام + ترخيص مدى الحياة بدون اشتراكات شهرية!",
+      freeTrialText: "🎁 تجربة مجانية كاملة لمدة 7 أيام — بدون اشتراكات شهرية",
       showPricing: true,
       plans: [
         {
           id: "pro_combo",
-          name: "الباقة الشاملة (حاسوب + هاتف)",
-          subtitle: "مثالية لتسيير المحل ومراقبته عن بُعد في نفس الوقت",
+          name: "الباقة الشاملة (حاسوب + هاتف المدير)",
+          subtitle: "مثالية لتسيير المحل ومراقبته عن بُعد وربط هواتف العمّال",
           popular: true,
           badge: "الأكثر طلباً ⭐",
-          features: "تفعيل على جهاز حاسوب + هاتف معاً\nمزامنة فورية بين الحاسوب والهاتف\nأسبوع مجاني للتجربة قبل الدفع\nيعمل بدون إنترنت (أوفلاين)\nدعم الباركود وطابعة التذاكر والتقارير\nتحديثات ودعم فني وتثبيت عن بُعد",
+          features: "ترخيص دائم مدى الحياة لمحل واحد (حاسوب رئيسي + هاتف المدير)\nربط هواتف العمّال داخل المحل عبر Wi-Fi بدون إنترنت (LAN)\nمراقبة المحل 24/7 عبر Google Drive ومساعد تلغرام مجاناً\nقفل سري ثانٍ للأرباح + تنبيهات تلغرام فورية ضد التلاعب\nجاهز للربط التلقائي بمتجرك الإلكتروني (اختياري)\n7 أيام مجانية للتجربة + نقل المفتاح مجاناً عند الفورمات",
           prices: {
-            "3months": { current: "", old: "", label: "لمدة 3 أشهر", extraNote: "" },
-            "year":    { current: "", old: "", label: "لمدة سنة كاملة", extraNote: "" },
-            "lifetime":{ current: "", old: "", label: "دفعة واحدة مدى الحياة", extraNote: "" }
+            "lifetime": { current: "", old: "", label: "دفعة واحدة مدى الحياة (0 اشتراكات)", extraNote: "🎁 تخفيض خاص عند طلب مفتاح لفرع ثانٍ" }
           }
         },
         {
           id: "eco_single",
-          name: "الباقة الاقتصادية (جهاز واحد)",
-          subtitle: "اختر جهازاً واحداً: حاسوب فقط أو هاتف فقط",
+          name: "الباقة الاقتصادية (جهاز واحد — هاتف أو حاسوب)",
+          subtitle: "مثالية للمحلات بالهاتف فقط، الباعة المتنقلين، أو حاسوب واحد",
           popular: false,
           badge: "اقتصادية",
-          features: "تفعيل على جهاز واحد من اختيارك (حاسوب أو هاتف)\nكامل خصائص البيع والمخزون والأرباح\nأسبوع مجاني للتجربة قبل الدفع\nيعمل بدون إنترنت (أوفلاين)\nنسخ احتياطي تلقائي لحماية بياناتك\nتحديثات ودعم فني وتثبيت عن بُعد",
+          features: "ترخيص دائم مدى الحياة على جهاز واحد (هاتف فقط أو حاسوب فقط)\nمثالية للباعة المتنقلين والمحلات بدون حاسوب ولا طابعة\nمسح الباركود بكاميرا الهاتف وإرسال الوصل عبر واتساب أو SMS\nيعمل 100% بدون إنترنت مع حفظ تلقائي في Google Drive\nكامل خصائص البيع والمخزون والديون والأرباح\n7 أيام مجانية للتجربة + دعم فني وتثبيت عن بُعد",
           prices: {
-            "3months": { current: "", old: "", label: "لمدة 3 أشهر", extraNote: "" },
-            "year":    { current: "", old: "", label: "لمدة سنة كاملة", extraNote: "" },
-            "lifetime":{ current: "", old: "", label: "دفعة واحدة مدى الحياة", extraNote: "➕ إمكانية إضافة جهاز ثانٍ بـ 3000 دج فقط" }
+            "lifetime": { current: "", old: "", label: "دفعة واحدة مدى الحياة (0 اشتراكات)", extraNote: "➕ إمكانية إضافة جهاز ثانٍ بـ 3000 دج فقط" }
           }
         }
       ]
     };
 
     let SITE_CONFIG = { ...FALLBACK_CONFIG };
-    let currentDuration = "year";
 
     function parseVal(v) {
       if (!v) return null;
@@ -893,7 +982,7 @@
       document.getElementById("heroDownloadBtn").href = dlUrl;
       document.getElementById("ctaDownloadBtn").href = dlUrl;
 
-      const defaultWa = waLink("مرحباً، أريد الاستفسار عن برنامج ProShop POS والاستفادة من الأسبوع المجاني");
+      const defaultWa = waLink("مرحباً، أريد الاستفسار عن برنامج ProShop POS (مدى الحياة) والاستفادة من التجربة المجانية 7 أيام");
       document.getElementById("ctaWhatsappBtn").href = defaultWa;
       document.getElementById("footerWa").href = defaultWa;
       document.getElementById("floatingWa").href = defaultWa;
@@ -914,8 +1003,7 @@
       }
     }
 
-    function renderPricing(duration) {
-      currentDuration = duration;
+    function renderPricing() {
       const pricingGrid = document.getElementById("pricingGrid");
       const plans = Array.isArray(SITE_CONFIG.plans) && SITE_CONFIG.plans.length > 0
         ? SITE_CONFIG.plans
@@ -923,20 +1011,21 @@
       const dlUrl = SITE_CONFIG.downloadsHubUrl || "https://proshop-pos-dz.github.io/downloads/";
 
       pricingGrid.innerHTML = plans.map(plan => {
-        const p = (plan.prices && plan.prices[duration]) || { current: "", old: "", label: "", extraNote: "" };
+        const p = (plan.prices && plan.prices.lifetime) || { current: "", old: "", label: "دفعة واحدة مدى الحياة", extraNote: "" };
         const currentNum = parseNum(p.current);
         const oldNum = parseNum(p.old);
         const hasPrice = currentNum > 0;
         const hasDiscount = hasPrice && oldNum > currentNum;
         const discountPct = hasDiscount ? Math.round(((oldNum - currentNum) / oldNum) * 100) : 0;
+        const periodLabel = p.label || "دفعة واحدة مدى الحياة (0 اشتراكات)";
 
         const featuresList = Array.isArray(plan.features)
           ? plan.features
           : String(plan.features || "").split("\n").map(s => s.trim()).filter(Boolean);
 
         const orderMsg = hasPrice
-          ? `مرحباً، أريد طلب برنامج ProShop POS:\n- الباقة: ${plan.name}\n- المدة: ${p.label}\n- السعر: ${formatDZD(currentNum)} دج`
-          : `مرحباً، أريد الاستفسار عن سعر وتفعيل برنامج ProShop POS:\n- الباقة: ${plan.name}\n- المدة: ${p.label}`;
+          ? `مرحباً، أريد طلب برنامج ProShop POS:\n- الباقة: ${plan.name}\n- النظام: دفعة واحدة مدى الحياة\n- السعر: ${formatDZD(currentNum)} دج`
+          : `مرحباً، أريد الاستفسار عن سعر وتفعيل برنامج ProShop POS:\n- الباقة: ${plan.name}\n- النظام: دفعة واحدة مدى الحياة`;
 
         return `
           <div class="plan-card ${plan.popular ? "popular" : ""}">
@@ -953,10 +1042,10 @@
                     </div>
                   ` : ""}
                   <div class="current-price"><span class="num-ltr">${formatDZD(currentNum)}</span> <small>دج</small></div>
-                  <div class="price-period">${p.label || ""}</div>
+                  <div class="price-period">${periodLabel}</div>
                 ` : `
                   <div class="inquire-price">💬 السعر عند الطلب (عرض خاص للتجار)</div>
-                  <div class="price-period">${p.label || ""}</div>
+                  <div class="price-period">${periodLabel}</div>
                 `}
                 ${p.extraNote ? `<div class="addon-note">${p.extraNote}</div>` : ""}
               </div>
@@ -969,21 +1058,13 @@
                 ${hasPrice ? "💬 اطلب هذه الباقة عبر واتساب" : "💬 استفسر عن السعر عبر واتساب"}
               </a>
               <a href="${dlUrl}" class="btn btn-outline btn-sm" style="width:100%;">
-                ⬇️ جرّبها مجاناً لمدة أسبوع أولاً
+                ⬇️ جرّبها مجاناً لمدة 7 أيام أولاً
               </a>
             </div>
           </div>
         `;
       }).join("");
     }
-
-    document.querySelectorAll(".switch-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".switch-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderPricing(btn.dataset.duration);
-      });
-    });
 
     async function initLandingPage() {
       try {
@@ -1004,7 +1085,7 @@
         console.warn("Firestore fallback:", e);
       }
       applyGeneralUI();
-      renderPricing(currentDuration);
+      renderPricing();
     }
 
     initLandingPage();
