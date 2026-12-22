@@ -1,1 +1,1 @@
-# proshop-pos-dz.github.io
+# ThikaPOS | ثقة لتسيير المحلات (thikapos.com)
