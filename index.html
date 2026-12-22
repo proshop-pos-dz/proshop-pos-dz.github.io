@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ProShop POS | نظام تسيير المحلات ونقاط البيع — بالهاتف فقط أو الحاسوب مدى الحياة</title>
-  <meta name="description" content="نظام ProShop POS لتسيير المحلات والمخزون ونقاط البيع بالهاتف فقط، للباعة المتنقلين، أو على الحاسوب بدون إنترنت وبدون اشتراكات شهرية. جرّبه مجاناً لمدة 7 أيام." />
+  <title>ThikaPOS | ثقة لتسيير المحلات ونقاط البيع — بالهاتف فقط أو الحاسوب مدى الحياة</title>
+  <meta name="description" content="نظام ThikaPOS (ثقة لتسيير المحلات) لإدارة المبيعات والمخزون والأرباح بالهاتف فقط، للباعة المتنقلين، أو على الحاسوب بدون إنترنت وبدون اشتراكات شهرية. جرّبه مجاناً لمدة 7 أيام." />
+  <meta property="og:title" content="ThikaPOS | ثقة لتسيير المحلات ونقاط البيع" />
+  <meta property="og:description" content="بعْ بسرعة البرق بدون إنترنت بالهاتف أو الحاسوب، راقب عمّالك وأرباحك لحظياً، وادفع مرة واحدة مدى الحياة. تجربة مجانية 7 أيام." />
+  <meta property="og:image" content="https://thikapos.com/images/thikapos-logo.png" />
+  <meta property="og:url" content="https://thikapos.com" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="images/thikapos-logo.png" />
+  <link rel="apple-touch-icon" href="images/thikapos-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -20,6 +27,7 @@
       --emerald: #10b981;
       --emerald-dark: #059669;
       --amber: #f59e0b;
+      --gold: #d4af37;
       --danger: #ef4444;
     }
 
@@ -71,7 +79,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(6, 10, 19, 0.85);
+      background: rgba(6, 10, 19, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -79,7 +87,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
+      height: 70px;
       gap: 16px;
     }
     .brand {
@@ -89,18 +97,25 @@
       text-decoration: none;
       color: var(--text);
       font-weight: 900;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
     }
-    .brand-icon {
-      width: 38px;
-      height: 38px;
+    .brand-logo {
+      width: 42px;
+      height: 42px;
       border-radius: 11px;
-      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
-      border: 1.5px solid rgba(245, 158, 11, 0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      object-fit: cover;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      background: #0d1424;
     }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-text .brand-en { font-size: 1.15rem; font-weight: 900; letter-spacing: 0.3px; }
+    .brand-text .brand-en span { color: var(--emerald); }
+    .brand-text .brand-ar { font-size: 0.7rem; color: #fcd34d; font-weight: 700; }
+
     .nav-links {
       display: flex;
       align-items: center;
@@ -155,7 +170,7 @@
     /* Hero */
     .hero {
       padding: 64px 0 56px;
-      background: radial-gradient(circle at top center, rgba(16, 185, 129, 0.14) 0%, transparent 60%);
+      background: radial-gradient(circle at top center, rgba(16, 185, 129, 0.15) 0%, transparent 60%);
       text-align: center;
     }
     .trial-badge {
@@ -186,7 +201,7 @@
     .hero p {
       color: var(--muted);
       font-size: clamp(0.95rem, 2vw, 1.12rem);
-      max-width: 720px;
+      max-width: 730px;
       margin: 0 auto 22px;
     }
     .audience-strip {
@@ -252,7 +267,7 @@
     }
     .section-head p { color: var(--muted); font-size: 0.94rem; }
 
-    /* المميزات (6 نقاط قوة + شريط الأساسيات الـ 4) */
+    /* المميزات */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -366,7 +381,7 @@
     .screen-body h3 { font-size: 1.04rem; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
     .screen-body p { font-size: 0.85rem; color: var(--muted); }
 
-    /* الباقات والأسعار (مدى الحياة فقط) */
+    /* الباقات والأسعار */
     .lifetime-banner {
       display: inline-flex;
       align-items: center;
@@ -609,10 +624,16 @@
   <nav>
     <div class="container nav-inner">
       <a href="#" class="brand">
-        <span class="brand-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><path d="M3 9l2-5h14l2 5"/><path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9"/><path d="M9 21v-6h6v6"/></svg>
+        <img
+          src="images/thikapos-logo.png"
+          alt="ThikaPOS"
+          class="brand-logo"
+          onerror="this.style.display='none';"
+        />
+        <span class="brand-text">
+          <span class="brand-en">Thika<span>POS</span></span>
+          <span class="brand-ar">ثقة لتسيير المحلات</span>
         </span>
-        <span>ProShop POS</span>
       </a>
       <ul class="nav-links">
         <li><a href="#features">المميزات</a></li>
@@ -628,14 +649,14 @@
   <header class="hero">
     <div class="container">
       <div class="trial-badge" id="trialBadgeText">🎁 تجربة مجانية كاملة لمدة 7 أيام — بدون اشتراكات شهرية</div>
-      <h1>حارس محلك ومُضاعِف أرباحك… <span>بالهاتف فقط، للبائع المتنقل، أو على الحاسوب</span></h1>
+      <h1>ثقة لتسيير محلك ومُضاعفة أرباحك… <span>بالهاتف فقط، للبائع المتنقل، أو على الحاسوب</span></h1>
       <p>سواءً كنت تدير محلك من <strong>هاتفك فقط بدون حاسوب</strong>، أو تعمل كـ<strong>بائع متنقّل وموزّع</strong>، أو تملك محلاً بحاسوب — بعْ بسرعة البرق بدون إنترنت، راقب عمّالك وأرباحك لحظياً، واحمِ بياناتك في حسابك الخاص <strong>مدى الحياة بدون اشتراكات</strong>.</p>
 
       <div class="audience-strip">
         <span class="audience-pill highlight">📱 محلات تعمل بالهاتف فقط</span>
         <span class="audience-pill highlight">🚚 الباعة المتنقلون والموزعون</span>
         <span class="audience-pill">🏪 أصحاب المحلات بحاسوب</span>
-        <span class="audience-pill">🌐 أصحاب المتاجر الإلكترونية</span>
+        <span class="audience-pill">💼 تجّار الجملة والتجزئة</span>
       </div>
 
       <div class="hero-actions">
@@ -651,20 +672,20 @@
     </div>
   </header>
 
-  <!-- أهم المميزات (6 نقاط قوة + شريط الأساسيات الـ 4) -->
+  <!-- أهم المميزات -->
   <section id="features">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">لماذا يختاره أصحاب المحلات والباعة؟</span>
+        <span class="section-tag">لماذا يختار التجار ThikaPOS؟</span>
         <h2>ميزات حقيقية تحمي أرباحك وتُغنيك عن الاشتراكات</h2>
-        <p>مصمّم للعمل بالهاتف وحده أو على الحاسوب، خفيف جداً وسهل التعلّم في دقائق.</p>
+        <p>مصمّم للعمل بالهاتف وحده أو على الحاسوب، فائق السرعة مع آلاف المنتجات وسهل التعلّم في دقائق.</p>
       </div>
 
       <div class="features-grid">
         <div class="feature-card featured">
           <div class="feature-icon">📱</div>
           <h3>لا تملك حاسوباً؟ أو تعمل كبائع متنقّل؟ هاتفك وحده يكفي!</h3>
-          <p>لست مجبراً على شراء حاسوب ولا طابعة ولا قارئ باركود لتُنظّم تجارتك. افتح البرنامج من هاتفك مباشرةً، امسح الباركود بالكاميرا، سجّل مبيعاتك وديون زبائنك في المحل أو في الطريق بدون إنترنت، وأرسل الوصل عبر واتساب أو SMS بضغطة زر.</p>
+          <p>لست مجبراً على شراء حاسوب ولا طابعة ولا قارئ باركود لتُنظّم تجارتك. افتح ThikaPOS من هاتفك مباشرةً، امسح الباركود بالكاميرا، سجّل مبيعاتك وديون زبائنك في المحل أو في الطريق بدون إنترنت، وأرسل الوصل عبر واتساب أو SMS بضغطة زر.</p>
         </div>
 
         <div class="feature-card">
@@ -692,31 +713,31 @@
         </div>
 
         <div class="feature-card">
-          <div class="feature-icon">🌐</div>
-          <h3>ييتشكّل على مقاس محلك ويعمل على أي حاسوب</h3>
-          <p>خفيف جداً ويعمل حتى على أقدم الحواسيب (Windows 7) او نسخة محمولة بدون تثبيت ، يُخصّص حسب نوع تجارتك (كوسمتيك و مواد تجميل، بائع عطور زيتية , هواتف، سوبرماركت، ملابس، بائع موزع بالجملة او بائع متنقل …)، .</p>
+          <div class="feature-icon">🏪</div>
+          <h3>يتشكّل على مقاس محلك ويعمل على أي حاسوب</h3>
+          <p>خفيف جداً ويعمل حتى على أقدم الحواسيب (Windows 7) أو نسخة محمولة بدون تثبيت، ويُخصّص حسب نوع تجارتك (كوسمتيك ومواد تجميل، عطور زيتية، هواتف، سوبرماركت، ملابس، بائع موزّع بالجملة أو بائع متنقّل…).</p>
         </div>
       </div>
 
-      <!-- شريط الأساسيات الـ 4 -->
+      <!-- شريط الأساسيات -->
       <div class="essentials-strip">
         <div class="essentials-title">✨ وبالطبع… جميع أساسيات التسيير الاحترافي مضمونة في كل نسخة:</div>
         <div class="essentials-grid">
           <div class="essential-item">
-            <strong>⚡ شاشة بيع فائقة السرعة</strong>
-            <span>دعم قارئ الباركود وكاميرا الهاتف، البيع بالتجزئة والجملة والعلبة، وخدمة عدة زبائن في نفس الوقت دون انتظار.</span>
+            <strong>⚡ بيع سريع وتعدد الكودبار</strong>
+            <span>دعم قارئ الباركود وكاميرا الهاتف، إضافة عدة أكواد بار لمنتج واحد، البيع بالتجزئة والجملة والعلبة، وإنشاء فاتورة مشابهة بنقرة واحدة.</span>
           </div>
           <div class="essential-item">
             <strong>🖨️ طباعة احترافية لجميع الطابعات</strong>
             <span>وصولات حرارية (80mm / 58mm)، ملصقات باركود (Xprinter)، وفواتير رسمية جزائرية A4 / A5 ووصل تسليم (BL).</span>
           </div>
           <div class="essential-item">
-            <strong>📒 إدارة كاملة للديون والمشتريات</strong>
-            <span>سجل زبائن وموردين، تحديد سقف دين لكل زبون، وتنبيهات تلقائية عند اقتراب نفاد السلع أو انتهاء صلاحيتها.</span>
+            <strong>📒 مداخيل ذكية وسعر تراكمي</strong>
+            <span>شاشة مداخيل يومية وشهرية وسنوية، حاسبة الزكاة، حساب السعر التراكمي عند تغيّر سعر الشراء، وإدارة كاملة لديون الزبائن والموردين.</span>
           </div>
           <div class="essential-item">
-            <strong>📊 نقل سهل لبياناتك بملفات Excel</strong>
-            <span>استيراد وتصدير مئات المنتجات وجرد المخزون والتقارير بملفات Excel في ثوانٍ معدودة.</span>
+            <strong>📊 تصدير واستيراد Excel احترافي</strong>
+            <span>استيراد آلاف المنتجات بالكودبار الأصلي، وتصدير جرد المخزون بملف Excel منسّق واحترافي في ثوانٍ معدودة.</span>
           </div>
         </div>
       </div>
@@ -728,46 +749,46 @@
     <div class="container">
       <div class="section-head">
         <span class="section-tag">نظرة من داخل النظام</span>
-        <h2>أهم شاشات برنامج ProShop POS</h2>
+        <h2>أهم شاشات برنامج ThikaPOS</h2>
         <p>واجهة عربية حديثة ومريحة للعين، سهلة التعلّم في أقل من 10 دقائق على الحاسوب والهاتف.</p>
       </div>
       <div class="screens-grid">
         <article class="screen-card">
           <div class="screen-media">
-            <img src="images/pos.jpg" alt="شاشة نقطة البيع" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <img src="images/pos.jpg" alt="شاشة نقطة البيع ThikaPOS" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
             <div class="screen-placeholder" style="display:none;"><strong>🛒 شاشة نقطة البيع (POS)</strong>ارفع الصورة باسم images/pos.jpg لتظهر هنا تلقائياً</div>
           </div>
           <div class="screen-body">
             <h3>🛒 واجهة نقطة البيع السريعة (POS)</h3>
-            <p>تمرير المنتجات بالباركود أو البحث السريع، البيع بالتجزئة والجملة والعلبة، حساب الصرف، وطباعة التذكرة أو إرسالها عبر واتساب بضغطة زر.</p>
+            <p>تمرير المنتجات بالباركود أو البحث السريع، إضافة كودبار إضافي في لحظتها، البيع بالتجزئة والجملة والعلبة، وطباعة التذكرة أو إرسالها عبر واتساب بضغطة زر.</p>
           </div>
         </article>
 
         <article class="screen-card">
           <div class="screen-media">
-            <img src="images/products.jpg" alt="شاشة إدارة المنتجات والمخزون" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <img src="images/products.jpg" alt="شاشة إدارة المنتجات والمخزون ThikaPOS" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
             <div class="screen-placeholder" style="display:none;"><strong>📦 إدارة المنتجات والمخزون</strong>ارفع الصورة باسم images/products.jpg لتظهر هنا تلقائياً</div>
           </div>
           <div class="screen-body">
             <h3>📦 إدارة المخزون والجرد السريع</h3>
-            <p>إضافة السلع بأسعار الشراء والجملة والتجزئة والعلبة، طباعة ملصقات الباركود، وتنبيهات تلقائية عند نقص الكمية أو اقتراب انتهاء الصلاحية.</p>
+            <p>تصفح آلاف المنتجات بسرعة فائقة، حساب السعر التراكمي عند الشراء، تصدير Excel أنيق، طباعة ملصقات الباركود، وتنبيهات تلقائية عند نقص الكمية أو اقتراب الصلاحية.</p>
           </div>
         </article>
 
         <article class="screen-card">
           <div class="screen-media">
-            <img src="images/reports.jpg" alt="شاشة التقارير والأرباح" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="screen-placeholder" style="display:none;"><strong>📈 التقارير والأرباح الصافية</strong>ارفع الصورة باسم images/reports.jpg لتظهر هنا تلقائياً</div>
+            <img src="images/reports.jpg" alt="شاشة المداخيل والتقارير ThikaPOS" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="screen-placeholder" style="display:none;"><strong>📈 المداخيل والتقارير الصافية</strong>ارفع الصورة باسم images/reports.jpg لتظهر هنا تلقائياً</div>
           </div>
           <div class="screen-body">
-            <h3>📈 لوحة التقارير والأرباح الصافية</h3>
-            <p>ملخص شامل للمداخيل، المصاريف، الفائدة الصافية، وأرشيف المبيعات مع قفل سري ثانٍ يحمي أرقام أرباحك وأسعار شرائك عن العمّال.</p>
+            <h3>📈 المداخيل والأرباح الصافية وحاسبة الزكاة</h3>
+            <p>متابعة المداخيل اليومية والشهرية والسنوية مع نسب المقارنة، المصاريف، الفائدة الصافية، وحاسبة الزكاة — مع قفل سري ثانٍ يحمي أرقام أرباحك عن العمّال.</p>
           </div>
         </article>
 
         <article class="screen-card">
           <div class="screen-media">
-            <img src="images/mobile.jpg" alt="تطبيق الهاتف" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <img src="images/mobile.jpg" alt="تطبيق الهاتف ThikaPOS" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
             <div class="screen-placeholder" style="display:none;"><strong>📱 تطبيق الهاتف والمراقبة</strong>ارفع الصورة باسم images/mobile.jpg لتظهر هنا تلقائياً</div>
           </div>
           <div class="screen-body">
@@ -779,7 +800,7 @@
     </div>
   </section>
 
-  <!-- الباقات والأسعار (دفعة واحدة مدى الحياة فقط) -->
+  <!-- الباقات والأسعار -->
   <section id="pricing">
     <div class="container">
       <div class="section-head">
@@ -806,7 +827,7 @@
   <section>
     <div class="container">
       <div class="trial-cta">
-        <h2>لست متأكداً بعد؟ جرّب النسخة الكاملة مجاناً لمدة 7 أيام!</h2>
+        <h2>لست متأكداً بعد؟ جرّب ThikaPOS مجاناً لمدة 7 أيام!</h2>
         <p>حمّل البرنامج على حاسوبك (ويندوز 7/8/10/11) أو افتحه من هاتفك فقط، وجرّب البيع، الطباعة، ومراقبة تلغرام في محلك الحقيقي بدون أي التزام مالي قبل الشراء.</p>
         <div class="hero-actions" style="margin-bottom:0;">
           <a id="ctaDownloadBtn" href="https://proshop-pos-dz.github.io/downloads/" class="btn btn-amber">⬇️ الذهاب لبوابة التحميل المباشر</a>
@@ -816,7 +837,7 @@
     </div>
   </section>
 
-  <!-- الأسئلة الشائعة (10 أسئلة شاملة) -->
+  <!-- الأسئلة الشائعة -->
   <section id="faq">
     <div class="container">
       <div class="section-head">
@@ -830,7 +851,7 @@
         </details>
         <details class="faq-item">
           <summary>2. لا أملك حاسوباً ولا طابعة (أو أعمل كبائع متنقّل)، هل يمكنني العمل بالهاتف فقط؟</summary>
-          <p>نعم، البرنامج مصمّم ليعمل بالكامل على هاتفك وحده بدون حاسوب ولا طابعة ولا قارئ باركود. تمسح الباركود بكاميرا الهاتف، تسجّل مبيعاتك وديون زبائنك في المحل أو في الطريق بدون إنترنت، وترسل الوصل لزبونك عبر <strong>واتساب أو SMS</strong> بضغطة زر.</p>
+          <p>نعم، ThikaPOS مصمّم ليعمل بالكامل على هاتفك وحده بدون حاسوب ولا طابعة ولا قارئ باركود. تمسح الباركود بكاميرا الهاتف، تسجّل مبيعاتك وديون زبائنك في المحل أو في الطريق بدون إنترنت، وترسل الوصل لزبونك عبر <strong>واتساب أو SMS</strong> بضغطة زر.</p>
         </details>
         <details class="faq-item">
           <summary>3. هل يتوقف البيع إذا انقطع الإنترنت في المحل؟</summary>
@@ -838,10 +859,10 @@
         </details>
         <details class="faq-item">
           <summary>4. ماذا لو تعطل حاسوبي أو قمت بعمل فورمات؟ هل تضيع بياناتي أو أخسر المفتاح؟</summary>
-          <p>بياناتك في أمان تام: البرنامج يحفظ نسخة احتياطية يومية تلقائياً في حاسوبك، ويرفع نسخة ثانية تلقائياً كل 10 دقائق إلى <strong>حسابك الشخصي على Google Drive</strong>، فتسترجع كل شيء (المخزون، الديون، والمبيعات) في أقل من دقيقة. أما مفتاح التفعيل، فنقوم بـ <strong>نقله لجهازك الجديد مجاناً</strong> بمجرد تواصلك معنا.</p>
+          <p>بياناتك في أمان تام: البرنامج يحفظ نسخة احتياطية يومية تلقائياً في حاسوبك، ويرفع نسخة ثانية تلقائياً إلى <strong>حسابك الشخصي على Google Drive</strong>، فتسترجع كل شيء (المخزون، الديون، والمبيعات) في أقل من دقيقة. أما مفتاح التفعيل، فنقوم بـ <strong>نقله لجهازك الجديد مجاناً</strong> بمجرد تواصلك معنا.</p>
         </details>
         <details class="faq-item">
-          <summary>5. هل يمكن للشركة أو لأي شخص آخر الاطلاع على أرباحي وديون زبائني؟</summary>
+          <summary>5. هل يمكن لأي شخص آخر الاطلاع على أرباحي وديون زبائني؟</summary>
           <p>لا نهائياً. بياناتك مخزّنة في جهازك وفي حسابك الشخصي على Google Drive فقط، ولا نحتفظ بأي نسخة من مبيعاتك أو أرقامك على سيرفراتنا. خصوصية تجارتك مضمونة 100%.</p>
         </details>
         <details class="faq-item">
@@ -854,11 +875,11 @@
         </details>
         <details class="faq-item">
           <summary>8. لديّ عمّال في المحل، كيف أمنعهم من رؤية أرباحي أو التلاعب بالفواتير؟</summary>
-          <p>البرنامج يوفّر لك <strong>قفلاً سرياً ثانياً</strong> يُخفي أسعار الشراء والأرباح الصافية ورأس المال عن أي عامل حتى لو كان يستخدم البرنامج. كما يصلك <strong>إشعار فوري على تلغرام</strong> بمجرد أن يُلغي العامل فاتورة، يمنح تخفيضاً كبيراً، يعدّل كمية منتج يدوياً، أو يُغلق الصندوق بعجز.</p>
+          <p>يوفر لك ThikaPOS <strong>قفلاً سرياً ثانياً</strong> يُخفي أسعار الشراء والأرباح الصافية ورأس المال عن أي عامل حتى لو كان يستخدم البرنامج. كما يصلك <strong>إشعار فوري على تلغرام</strong> بمجرد أن يُلغي العامل فاتورة، يمنح تخفيضاً كبيراً، يعدّل كمية منتج يدوياً، أو يُغلق الصندوق بعجز.</p>
         </details>
         <details class="faq-item">
           <summary>9. لديّ متجر إلكتروني، هل يمكن ربطه بالبرنامج؟</summary>
-          <p>قريبا ان شاء الله نحن نعمل على تطويره الى الافضل،.</p>
+          <p>قريباً إن شاء الله، نعمل حالياً على تطوير ميزة الربط المباشر بالمتجر الإلكتروني لتحديث المخزون تلقائياً.</p>
         </details>
         <details class="faq-item">
           <summary>10. كيف أتأكد أن البرنامج يناسب محلي قبل الشراء؟</summary>
@@ -871,13 +892,13 @@
   <!-- الفوتر -->
   <footer>
     <div class="container">
-      <strong style="font-size:1.15rem;">ProShop POS</strong>
+      <strong style="font-size:1.2rem;">Thika<span style="color:#10b981;">POS</span> — ثقة لتسيير المحلات</strong>
       <div class="footer-socials">
         <a id="footerWa" href="#" target="_blank" rel="noopener noreferrer" class="social-pill bg-wa">واتساب للتفعيل والدعم</a>
         <a id="footerFb" href="#" target="_blank" rel="noopener noreferrer" class="social-pill bg-fb hidden">صفحتنا على فيسبوك</a>
         <a id="footerIg" href="#" target="_blank" rel="noopener noreferrer" class="social-pill bg-ig hidden">حسابنا على إنستغرام</a>
       </div>
-      <p class="copyright">© 2026 ProShop POS — جميع الحقوق محفوظة</p>
+      <p class="copyright">© 2026 ThikaPOS (thikapos.com) — جميع الحقوق محفوظة</p>
     </div>
   </footer>
 
@@ -908,7 +929,7 @@
           subtitle: "مثالية لتسيير المحل ومراقبته عن بُعد وربط هواتف العمّال",
           popular: true,
           badge: "الأكثر طلباً ⭐",
-          features: "ترخيص دائم مدى الحياة لمحل واحد (حاسوب رئيسي + هاتف المدير)\nربط هواتف العمّال داخل المحل عبر Wi-Fi بدون إنترنت (LAN)\nمراقبة المحل 24/7 عبر Google Drive ومساعد تلغرام مجاناً\nقفل سري ثانٍ للأرباح + تنبيهات تلغرام فورية ضد التلاعب\nجاهز للربط التلقائي بمتجرك الإلكتروني (اختياري)\n7 أيام مجانية للتجربة + نقل المفتاح مجاناً عند الفورمات",
+          features: "ترخيص دائم مدى الحياة لمحل واحد (حاسوب رئيسي + هاتف المدير)\nربط هواتف العمّال داخل المحل عبر Wi-Fi بدون إنترنت (LAN)\nمراقبة المحل 24/7 عبر Google Drive ومساعد تلغرام مجاناً\nقفل سري ثانٍ للأرباح + تنبيهات تلغرام فورية ضد التلاعب\nشاشة المداخيل وحاسبة الزكاة والسعر التراكمي عند الشراء\n7 أيام مجانية للتجربة + نقل المفتاح مجاناً عند الفورمات",
           prices: {
             "lifetime": { current: "", old: "", label: "دفعة واحدة مدى الحياة (0 اشتراكات)", extraNote: "🎁 تخفيض خاص عند طلب مفتاح لفرع ثانٍ" }
           }
@@ -982,7 +1003,7 @@
       document.getElementById("heroDownloadBtn").href = dlUrl;
       document.getElementById("ctaDownloadBtn").href = dlUrl;
 
-      const defaultWa = waLink("مرحباً، أريد الاستفسار عن برنامج ProShop POS (مدى الحياة) والاستفادة من التجربة المجانية 7 أيام");
+      const defaultWa = waLink("مرحباً، أريد الاستفسار عن برنامج ThikaPOS (ثقة لتسيير المحلات — مدى الحياة) والاستفادة من التجربة المجانية 7 أيام");
       document.getElementById("ctaWhatsappBtn").href = defaultWa;
       document.getElementById("footerWa").href = defaultWa;
       document.getElementById("floatingWa").href = defaultWa;
@@ -1024,8 +1045,8 @@
           : String(plan.features || "").split("\n").map(s => s.trim()).filter(Boolean);
 
         const orderMsg = hasPrice
-          ? `مرحباً، أريد طلب برنامج ProShop POS:\n- الباقة: ${plan.name}\n- النظام: دفعة واحدة مدى الحياة\n- السعر: ${formatDZD(currentNum)} دج`
-          : `مرحباً، أريد الاستفسار عن سعر وتفعيل برنامج ProShop POS:\n- الباقة: ${plan.name}\n- النظام: دفعة واحدة مدى الحياة`;
+          ? `مرحباً، أريد طلب برنامج ThikaPOS:\n- الباقة: ${plan.name}\n- النظام: دفعة واحدة مدى الحياة\n- السعر: ${formatDZD(currentNum)} دج`
+          : `مرحباً، أريد الاستفسار عن سعر وتفعيل برنامج ThikaPOS:\n- الباقة: ${plan.name}\n- النظام: دفعة واحدة مدى الحياة`;
 
         return `
           <div class="plan-card ${plan.popular ? "popular" : ""}">
